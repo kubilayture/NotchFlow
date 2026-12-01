@@ -25,6 +25,14 @@
       sim_2_staged: "2 staged",
       sim_clear: "Clear",
       sim_nobg: "✦ No BG",
+      sim_plus5: "+5m",
+      sim_f_break: "Short Break",
+      sim_f_sprint: "Quick Sprint",
+      sim_f_deep: "Deep Focus",
+      sim_5m: "5m",
+      sim_15m: "15m",
+      sim_25m: "25m",
+      sim_45m: "45m",
       sim_keep_awake: "Keep Awake",
       sim_choose_dur: "Choose duration",
       sim_dark_mode: "Dark Mode",
@@ -123,6 +131,14 @@
       sim_2_staged: "2 dosya hazır",
       sim_clear: "Temizle",
       sim_nobg: "✦ BG Sil",
+      sim_plus5: "+5 dk",
+      sim_f_break: "Kısa Mola",
+      sim_f_sprint: "Hızlı Odak",
+      sim_f_deep: "Derin Odak",
+      sim_5m: "5 dk",
+      sim_15m: "15 dk",
+      sim_25m: "25 dk",
+      sim_45m: "45 dk",
       sim_keep_awake: "Uyanık Tut",
       sim_choose_dur: "Süre seç",
       sim_dark_mode: "Koyu Tema",
@@ -215,6 +231,11 @@
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
+    const activePreset = document.querySelector(".sim-preset.active");
+    const focusLbl = document.getElementById("sim-focus-label");
+    if (activePreset && focusLbl) {
+      focusLbl.textContent = lang === "tr" ? activePreset.dataset.nameTr : activePreset.dataset.nameEn;
+    }
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -335,7 +356,8 @@
     document.getElementById("sim-track-title").textContent = t.title;
     document.getElementById("sim-track-artist").textContent = t.artist;
     document.getElementById("sim-art").style.background = t.bg;
-    document.getElementById("sim-amb-art").style.background = t.bg;
+    const ambArt = document.getElementById("nf-amb-art");
+    if (ambArt) ambArt.style.background = t.bg;
     document.getElementById("sim-art-badge").style.background = t.badge;
     document.getElementById("sim-art").classList.toggle("paused", !playing);
     document.getElementById("sim-wave").classList.toggle("playing", playing);
@@ -384,7 +406,7 @@
       focusTotal = mins * 60;
       focusRem = focusTotal;
       focusRunning = false;
-      document.getElementById("sim-focus-label").textContent = btn.dataset.name;
+      document.getElementById("sim-focus-label").textContent = currentLang === "tr" ? btn.dataset.nameTr : btn.dataset.nameEn;
       renderFocus();
     });
   });
