@@ -220,8 +220,8 @@ public final class HoverController {
         let physics = currentPhysics()
         let isFullScreen = isFrontmostWindowFullScreen(on: geometry.screenFrame)
 
-        // Yield horizontal Side-Wings ambient pill immediately whenever the user accesses the macOS menu bar.
-        if settings.ambientPillStyle == .sideWings && !isExpandedProvider() {
+        // Retract horizontal ambient pill immediately whenever the pointer enters the macOS menu bar flanking the notch.
+        if !isExpandedProvider() {
             let inMenuFlank = physics.isInMenuBarFlank(
                 point: location,
                 notchRect: geometry.notchRect,
@@ -290,18 +290,9 @@ public final class HoverController {
             closeWorkItem?.cancel()
             closeWorkItem = nil
 
-            let triggerRect: CGRect = (phase == .ambient && settings.ambientPillStyle == .belowNotch)
-                ? CGRect(
-                    x: geometry.notchRect.minX,
-                    y: geometry.notchRect.minY - 24,
-                    width: geometry.notchRect.width,
-                    height: geometry.notchRect.height + 24
-                )
-                : geometry.notchRect
-
             let inTrigger = physics.isInNotchTrigger(
                 point: location,
-                notchRect: triggerRect,
+                notchRect: geometry.notchRect,
                 isFullScreenFrontmost: isFullScreen,
                 fullScreenProtection: settings.enableFullScreenProtection
             )

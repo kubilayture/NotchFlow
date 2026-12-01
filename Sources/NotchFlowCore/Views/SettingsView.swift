@@ -187,15 +187,6 @@ public struct SettingsView: View {
                 Toggle(L10n.t("Kapalıyken mini gösterge (Ambient Pill)", "Show mini ambient pill when closed"), isOn: $settings.showAmbientMediaPill)
                     .onChange(of: settings.showAmbientMediaPill) { _, _ in onSettingsChanged() }
 
-                if settings.showAmbientMediaPill {
-                    Picker(L10n.t("Mini Gösterge Konumu", "Ambient Pill Position"), selection: $settings.ambientPillStyle) {
-                        ForEach(AmbientPillStyle.allCases) { style in
-                            Text(style.compactTitle).tag(style)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                }
-
                 Toggle(L10n.t("Canlı İşlem / Build & AI Ajan Takibi", "Live Activity (Build & AI Agent IPC)"), isOn: $settings.enableLiveActivity)
                     .onChange(of: settings.enableLiveActivity) { _, _ in onSettingsChanged() }
 

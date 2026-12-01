@@ -45,27 +45,6 @@ public enum RimGlowStyle: String, CaseIterable, Sendable, Codable, Identifiable 
     }
 }
 
-public enum AmbientPillStyle: String, CaseIterable, Sendable, Codable, Identifiable {
-    case belowNotch
-    case sideWings
-
-    public var id: String { rawValue }
-
-    public var title: String {
-        switch self {
-        case .belowNotch: return L10n.s("Çentik Altı (Menüyü Kapatmaz)", "Below Notch (Zero Overlap)")
-        case .sideWings: return L10n.s("Yan Kanatlar (Otomatik Çekilir)", "Side Wings (Auto-Retract)")
-        }
-    }
-
-    public var compactTitle: String {
-        switch self {
-        case .belowNotch: return L10n.s("Çentik Altı", "Below Notch")
-        case .sideWings: return L10n.s("Yan Kanatlar", "Side Wings")
-        }
-    }
-}
-
 @MainActor
 @Observable
 public final class AppSettings {
@@ -84,9 +63,6 @@ public final class AppSettings {
     }
     public var showAmbientMediaPill: Bool {
         didSet { defaults.set(showAmbientMediaPill, forKey: Keys.showAmbientMediaPill) }
-    }
-    public var ambientPillStyle: AmbientPillStyle {
-        didSet { defaults.set(ambientPillStyle.rawValue, forKey: Keys.ambientPillStyle) }
     }
     public var enableFullScreenProtection: Bool {
         didSet { defaults.set(enableFullScreenProtection, forKey: Keys.enableFullScreenProtection) }
@@ -131,7 +107,6 @@ public final class AppSettings {
         static let language = "nf.language"
         static let hasCompletedOnboarding = "nf.hasCompletedOnboarding"
         static let showAmbientMediaPill = "nf.showAmbientMediaPill"
-        static let ambientPillStyle = "nf.ambientPillStyle"
         static let enableFullScreenProtection = "nf.enableFullScreenProtection"
         static let hoverOpenDelayMs = "nf.hoverOpenDelayMs"
         static let hoverCloseDelayMs = "nf.hoverCloseDelayMs"
@@ -151,8 +126,6 @@ public final class AppSettings {
         L10n.setLanguage(loadedLanguage)
         self.hasCompletedOnboarding = defaults.object(forKey: Keys.hasCompletedOnboarding) as? Bool ?? false
         self.showAmbientMediaPill = defaults.object(forKey: Keys.showAmbientMediaPill) as? Bool ?? true
-        self.ambientPillStyle = defaults.string(forKey: Keys.ambientPillStyle)
-            .flatMap(AmbientPillStyle.init(rawValue:)) ?? .belowNotch
         self.enableFullScreenProtection = defaults.object(forKey: Keys.enableFullScreenProtection) as? Bool ?? true
         let openMs = defaults.integer(forKey: Keys.hoverOpenDelayMs)
         self.hoverOpenDelayMs = openMs > 0 ? openMs : 160

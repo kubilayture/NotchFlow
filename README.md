@@ -31,7 +31,7 @@
   - When collapsed, the hardware-fused pill stays razor-sharp while lighting up the nearest corner with a luminous cyan-to-indigo border glow as your pointer approaches.
   - When expanded, C1-continuous liquid Bézier physics softly stretches the island toward the cursor while keeping inner UI controls completely stationary.
   - Full-screen video/game protection prevents accidental triggers.
-- **Zero Menu Bar Overlap (Chrome / Xcode Safe):** Defaults to a hardware-flush **Below Notch** ambient chin (`0 pt` horizontal intrusion into the menu bar, so long app menus like Chrome's Tab/Window never get covered), plus an optional **Side Wings** style that automatically retracts the instant your pointer enters the menu bar.
+- **Smart Menu Bar Auto-Retract:** When your pointer enters the macOS menu bar left or right of the notch (e.g. Chrome's Tab/Window menus), the sleek horizontal ambient pill instantaneously retracts flush into the hardware notch (`0 pt` overlap) so every menu item stays readable and clickable.
 - **Balanced Left & Right Wings:** Enable as many modules as you want; icons distribute symmetrically on both sides of the physical camera cutout so nothing ever hides behind the notch.
 - **Zero-Overhead Battery Engineering:** No background polling timers. Event-driven Distributed Notifications, IOKit power callbacks, on-demand pasteboard reads, and instant camera teardown (`0 mW` when closed).
 - **100% Local & Bilingual (EN / TR):** Zero external network requests, zero analytics, and instant live switching between **English**, **Türkçe**, or **System Default**.

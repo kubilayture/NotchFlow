@@ -370,12 +370,8 @@ public final class NotchFlowCoordinator: NSObject, NSApplicationDelegate {
                 case .hidden: size = .zero
                 case .idle: size = CGSize(width: flushW, height: baseH)
                 case .ambient:
-                    if self.settings.ambientPillStyle == .belowNotch {
-                        size = CGSize(width: flushW, height: baseH + 24)
-                    } else {
-                        let extra: CGFloat = (self.focus.isRunning || self.liveActivity.currentActivity != nil) ? 92 : 66
-                        size = CGSize(width: flushW + extra, height: baseH)
-                    }
+                    let extra: CGFloat = (self.focus.isRunning || self.liveActivity.currentActivity != nil) ? 92 : 68
+                    size = CGSize(width: flushW + extra, height: baseH)
                 case .peek: size = CGSize(width: max(flushW + 132, NotchDimensions.peekSize.width), height: baseH + 46)
                 case .dropZone: size = CGSize(width: max(flushW + 144, NotchDimensions.dropZoneSize.width), height: baseH + 74)
                 case .expanded:

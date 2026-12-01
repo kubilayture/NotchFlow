@@ -62,7 +62,6 @@ public struct NotchRootView: View {
     }
 
     private var targetSize: CGSize {
-        // Exact hardware-flush width: inner walls align 100% with physical notchWidth (0pt menu bar intrusion).
         let flushW = geometry.notchWidth + 16
         let baseH = max(geometry.notchHeight, 34)
         switch phase {
@@ -71,12 +70,8 @@ public struct NotchRootView: View {
         case .idle:
             return CGSize(width: flushW, height: baseH)
         case .ambient:
-            if settings.ambientPillStyle == .belowNotch {
-                return CGSize(width: flushW, height: baseH + 24)
-            } else {
-                let extra: CGFloat = (focus.isRunning || liveActivity.currentActivity != nil) ? 92 : 66
-                return CGSize(width: flushW + extra, height: baseH)
-            }
+            let extra: CGFloat = (focus.isRunning || liveActivity.currentActivity != nil) ? 92 : 68
+            return CGSize(width: flushW + extra, height: baseH)
         case .peek:
             return CGSize(width: max(flushW + 132, NotchDimensions.peekSize.width), height: baseH + 46)
         case .dropZone:
@@ -96,7 +91,7 @@ public struct NotchRootView: View {
     private var topCornerRadius: CGFloat {
         switch phase {
         case .hidden, .idle: return 8
-        case .ambient: return settings.ambientPillStyle == .belowNotch ? 8 : 10
+        case .ambient: return 10
         case .peek, .dropZone: return 12
         case .expanded: return NotchDimensions.expandedTopCornerRadius
         }
@@ -105,7 +100,7 @@ public struct NotchRootView: View {
     private var bottomCornerRadius: CGFloat {
         switch phase {
         case .hidden, .idle: return 10
-        case .ambient: return settings.ambientPillStyle == .belowNotch ? 14 : 12
+        case .ambient: return 12
         case .peek, .dropZone: return 22
         case .expanded: return 30
         }
@@ -365,14 +360,8 @@ public struct NotchRootView: View {
                 Color.clear.frame(height: headerHeight)
 
             case .ambient:
-                if settings.ambientPillStyle == .belowNotch {
-                    Color.clear.frame(height: headerHeight)
-                    ambientBelowNotchStrip
-                        .frame(height: 24)
-                } else {
-                    ambientStrip
-                        .frame(height: headerHeight)
-                }
+                ambientStrip
+                    .frame(height: headerHeight)
 
             case .peek(let payload):
                 Color.clear.frame(height: headerHeight)
@@ -391,69 +380,6 @@ public struct NotchRootView: View {
                     .transition(.opacity)
             }
         }
-    }
-
-    /// Zero-menu-bar-overlap compact chin directly underneath the physical camera cutout.
-    @ViewBuilder
-    private var ambientBelowNotchStrip: some View {
-        HStack(spacing: 6) {
-            if let activity = liveActivity.currentActivity {
-                Image(systemName: activity.iconName)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(NotchTheme.Accent.cyan)
-                Text(activity.title)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.90))
-                    .lineLimit(1)
-                Spacer(minLength: 2)
-                Text(activity.progress.map { "\(Int(($0 * 100).rounded()))%" } ?? "•••")
-                    .font(.system(size: 9.5, weight: .bold))
-                    .monospacedDigit()
-                    .foregroundStyle(NotchTheme.Accent.cyan)
-            } else if focus.isRunning {
-                Image(systemName: "timer")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(NotchTheme.Accent.amber)
-                Text(focus.selectedPreset.sessionTitle)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.88))
-                    .lineLimit(1)
-                Spacer(minLength: 2)
-                TimelineView(.periodic(from: .now, by: 1.0)) { ctx in
-                    Text(focus.formattedRemaining(at: ctx.date))
-                        .font(.system(size: 10, weight: .bold))
-                        .monospacedDigit()
-                        .foregroundStyle(NotchTheme.Accent.amber)
-                }
-            } else {
-                if let data = media.currentTrack?.artworkData, let img = NSImage(data: data) {
-                    Image(nsImage: img)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 15, height: 15)
-                        .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
-                } else {
-                    Image(systemName: "music.note")
-                        .font(.system(size: 9.5, weight: .semibold))
-                        .foregroundStyle(media.accentColor)
-                }
-
-                Text(media.currentTrack?.title ?? L10n.t("Çalıyor", "Playing"))
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.88))
-                    .lineLimit(1)
-
-                Spacer(minLength: 2)
-
-                HStack(spacing: 2) {
-                    Capsule().fill(media.accentColor).frame(width: 2, height: 6)
-                    Capsule().fill(media.accentColor.opacity(0.88)).frame(width: 2, height: 10)
-                    Capsule().fill(media.accentColor).frame(width: 2, height: 5)
-                }
-            }
-        }
-        .padding(.horizontal, 10)
-        .padding(.bottom, 3)
     }
 
     @ViewBuilder
