@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  <a href="https://kubilayture.github.io/NotchFlow/"><strong>🌐 Live Website &amp; Interactive Demo</strong></a> ·
+  <a href="https://github.com/kubilayture/NotchFlow/releases/latest"><strong>⬇ Download Latest Release</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/macOS-14.0%2B-black?style=flat-square&logo=apple" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/License-MIT-38C7FF?style=flat-square" alt="MIT License" />
