@@ -1,6 +1,8 @@
 import AppKit
 import SwiftUI
 
+/// Horizontal studio card gallery for Smart Clipboard (RAM):
+/// Rich elevated cards for #Hex colors, URLs (1-tap QR), Screenshots (1-tap send to Shelf), and text snippets.
 public struct ClipboardView: View {
     public let clipboard: ClipboardController
     public let onSendImageToShelf: ((Data) -> Void)?
@@ -14,14 +16,17 @@ public struct ClipboardView: View {
         Group {
             if let qrURL = clipboard.activeQRCodeURL {
                 qrPreview(for: qrURL)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
             } else {
-                listView
+                galleryView
+                    .transition(.opacity)
             }
         }
         .notchModulePadding()
+        .animation(AnimationTokens.tabSwitch, value: clipboard.activeQRCodeURL)
     }
 
-    private var listView: some View {
+    private var galleryView: some View {
         VStack(alignment: .leading, spacing: NotchTheme.Padding.sectionGap) {
             NotchSectionHeader(
                 icon: "doc.on.clipboard.fill",
@@ -29,8 +34,16 @@ public struct ClipboardView: View {
                 title: L10n.t("Akıllı Pano (RAM)", "Smart Clipboard (RAM)")
             ) {
                 if !clipboard.entries.isEmpty {
-                    NotchPillButton(L10n.t("Temizle", "Clear"), tone: .neutral) {
-                        clipboard.clearHistory()
+                    HStack(spacing: 6) {
+                        Text("\(clipboard.entries.count)/5")
+                            .font(NotchTheme.Typography.micro)
+                            .monospacedDigit()
+                            .foregroundStyle(NotchTheme.Ink.muted)
+                        NotchPillButton(L10n.t("Temizle", "Clear"), tone: .neutral) {
+                            withAnimation(AnimationTokens.tabSwitch) {
+                                clipboard.clearHistory()
+                            }
+                        }
                     }
                 }
             }
@@ -46,10 +59,17 @@ public struct ClipboardView: View {
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .notchCard(cornerRadius: NotchTheme.Radius.card)
             } else {
-                VStack(spacing: 5) {
-                    ForEach(clipboard.entries.prefix(3)) { entry in
-                        entryRow(entry)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(clipboard.entries) { entry in
+                            ClipboardStudioCard(
+                                entry: entry,
+                                clipboard: clipboard,
+                                onSendImageToShelf: onSendImageToShelf
+                            )
+                        }
                     }
                 }
             }
@@ -57,138 +77,16 @@ public struct ClipboardView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func entryRow(_ entry: ClipboardEntry) -> some View {
-        HStack(spacing: 8) {
-            switch entry.kind {
-            case .hexColor(let hex, let r, let g, let b, let rgb):
-                Circle()
-                    .fill(Color(red: r, green: g, blue: b))
-                    .frame(width: 16, height: 16)
-                    .overlay(Circle().stroke(Color.white.opacity(0.45), lineWidth: 0.7))
-
-                Text(hex)
-                    .font(NotchTheme.Typography.mono)
-                    .foregroundStyle(NotchTheme.Ink.primary)
-                Text(rgb)
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(NotchTheme.Ink.tertiary)
-                    .lineLimit(1)
-
-                Spacer()
-
-                NotchPillButton("RGB", tone: .neutral) {
-                    clipboard.copyToPasteboard(rgb)
-                }
-
-            case .url(let url):
-                Image(systemName: "link")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(NotchTheme.Accent.cyan)
-                    .frame(width: 16)
-
-                Text(url.host ?? entry.singleLinePreview)
-                    .font(NotchTheme.Typography.body)
-                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.92))
-                    .lineLimit(1)
-
-                Spacer()
-
-                NotchPillButton("QR", systemImage: "qrcode", tone: .solid(NotchTheme.Accent.blue)) {
-                    clipboard.activeQRCodeURL = url
-                }
-
-                copyIconButton {
-                    clipboard.copyToPasteboard(entry.text)
-                }
-
-            case .image(let pngData, let w, let h):
-                if let img = NSImage(data: pngData) {
-                    Image(nsImage: img)
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 24, height: 22)
-                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .stroke(NotchTheme.Surface.elevatedStroke, lineWidth: NotchTheme.Surface.strokeWidth)
-                        )
-                } else {
-                    Image(systemName: "photo")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(NotchTheme.Accent.blue)
-                        .frame(width: 24)
-                }
-
-                VStack(alignment: .leading, spacing: 0.5) {
-                    Text(L10n.t("Ekran Görüntüsü", "Screenshot"))
-                        .font(NotchTheme.Typography.body)
-                        .foregroundStyle(NotchTheme.Ink.primary.opacity(0.92))
-                        .lineLimit(1)
-                    Text("\(w)×\(h) PNG")
-                        .font(.system(size: 9, design: .monospaced))
-                        .foregroundStyle(NotchTheme.Ink.tertiary)
-                }
-
-                Spacer()
-
-                if let onSendImageToShelf {
-                    NotchPillButton(L10n.t("Rafa", "Shelf"), tone: .solid(NotchTheme.Accent.blue)) {
-                        onSendImageToShelf(pngData)
-                    }
-                }
-
-                copyIconButton {
-                    clipboard.copyImageToPasteboard(pngData)
-                }
-
-            case .text:
-                Image(systemName: "text.alignleft")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(NotchTheme.Ink.tertiary)
-                    .frame(width: 16)
-
-                Text(entry.singleLinePreview)
-                    .font(NotchTheme.Typography.body)
-                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.88))
-                    .lineLimit(1)
-
-                Spacer()
-
-                copyIconButton {
-                    clipboard.copyToPasteboard(entry.text)
-                }
-            }
-        }
-        .padding(.horizontal, 10)
-        .frame(height: 32)
-        .notchCard(cornerRadius: NotchTheme.Radius.row)
-    }
-
-    private func copyIconButton(action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: "doc.on.doc")
-                .font(.system(size: 10))
-                .foregroundStyle(NotchTheme.Ink.secondary)
-                .frame(width: 22, height: 22)
-                .background(
-                    Circle()
-                        .fill(NotchTheme.Surface.elevatedFill)
-                        .overlay(Circle().stroke(NotchTheme.Surface.cardStroke, lineWidth: NotchTheme.Surface.strokeWidth))
-                )
-        }
-        .buttonStyle(NotchInteractiveButtonStyle())
-        .help(L10n.t("Panoya Kopyala", "Copy to Clipboard"))
-    }
-
     private func qrPreview(for url: URL) -> some View {
         HStack(spacing: 16) {
-            if let img = QRCodeGenerator.generate(for: url.absoluteString, dimension: 104) {
+            if let img = QRCodeGenerator.generate(for: url.absoluteString, dimension: 100) {
                 Image(nsImage: img)
                     .interpolation(.none)
                     .resizable()
-                    .frame(width: 104, height: 104)
+                    .frame(width: 100, height: 100)
                     .padding(6)
                     .background(Color.white, in: RoundedRectangle(cornerRadius: NotchTheme.Radius.card, style: .continuous))
+                    .shadow(color: Color.black.opacity(0.45), radius: 8, y: 3)
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -213,5 +111,148 @@ public struct ClipboardView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+private struct ClipboardStudioCard: View {
+    let entry: ClipboardEntry
+    let clipboard: ClipboardController
+    let onSendImageToShelf: ((Data) -> Void)?
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            switch entry.kind {
+            case .hexColor(let hex, let r, let g, let b, let rgb):
+                let swatch = Color(red: r, green: g, blue: b)
+                HStack(spacing: 7) {
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(swatch)
+                        .frame(width: 24, height: 24)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .stroke(Color.white.opacity(0.32), lineWidth: 0.6)
+                        )
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(hex)
+                            .font(NotchTheme.Typography.mono)
+                            .foregroundStyle(NotchTheme.Ink.primary)
+                        Text(rgb)
+                            .font(.system(size: 8.5, design: .monospaced))
+                            .foregroundStyle(NotchTheme.Ink.tertiary)
+                            .lineLimit(1)
+                    }
+                }
+
+                Spacer(minLength: 2)
+
+                HStack(spacing: 5) {
+                    NotchPillButton("RGB", tone: .tinted(swatch)) {
+                        clipboard.copyToPasteboard(rgb)
+                    }
+                    Spacer(minLength: 0)
+                    NotchCircleControlButton(systemName: "doc.on.doc", iconSize: 9.5, diameter: 22) {
+                        clipboard.copyToPasteboard(hex)
+                    }
+                }
+
+            case .url(let url):
+                HStack(spacing: 5) {
+                    Image(systemName: "link")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(NotchTheme.Accent.cyan)
+                    Text(url.host ?? "URL")
+                        .font(NotchTheme.Typography.cardTitle)
+                        .foregroundStyle(NotchTheme.Ink.primary)
+                        .lineLimit(1)
+                }
+
+                Text(entry.singleLinePreview)
+                    .font(NotchTheme.Typography.micro)
+                    .foregroundStyle(NotchTheme.Ink.tertiary)
+                    .lineLimit(2)
+
+                Spacer(minLength: 0)
+
+                HStack(spacing: 5) {
+                    NotchPillButton("QR", systemImage: "qrcode", tone: .solid(NotchTheme.Accent.blue)) {
+                        clipboard.activeQRCodeURL = url
+                    }
+                    Spacer(minLength: 0)
+                    NotchCircleControlButton(systemName: "doc.on.doc", iconSize: 9.5, diameter: 22) {
+                        clipboard.copyToPasteboard(entry.text)
+                    }
+                }
+
+            case .image(let pngData, let w, let h):
+                HStack(spacing: 7) {
+                    if let img = NSImage(data: pngData) {
+                        Image(nsImage: img)
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 34, height: 30)
+                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(NotchTheme.Surface.elevatedStroke, lineWidth: 0.5)
+                            )
+                    }
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L10n.t("Görüntü", "Image"))
+                            .font(NotchTheme.Typography.cardTitle)
+                            .foregroundStyle(NotchTheme.Ink.primary)
+                        Text("\(w)×\(h)")
+                            .font(.system(size: 9, design: .monospaced))
+                            .foregroundStyle(NotchTheme.Ink.tertiary)
+                    }
+                }
+
+                Spacer(minLength: 2)
+
+                HStack(spacing: 5) {
+                    if let onSendImageToShelf {
+                        NotchPillButton(L10n.t("Rafa", "Shelf"), tone: .solid(NotchTheme.Accent.blue)) {
+                            onSendImageToShelf(pngData)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    NotchCircleControlButton(systemName: "doc.on.doc", iconSize: 9.5, diameter: 22) {
+                        clipboard.copyImageToPasteboard(pngData)
+                    }
+                }
+
+            case .text:
+                HStack(spacing: 5) {
+                    Image(systemName: "text.alignleft")
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .foregroundStyle(NotchTheme.Ink.tertiary)
+                    Text(L10n.t("Metin", "Text"))
+                        .font(NotchTheme.Typography.micro)
+                        .foregroundStyle(NotchTheme.Ink.tertiary)
+                }
+
+                Text(entry.singleLinePreview)
+                    .font(NotchTheme.Typography.body)
+                    .foregroundStyle(NotchTheme.Ink.primary.opacity(0.90))
+                    .lineLimit(2)
+
+                Spacer(minLength: 0)
+
+                HStack {
+                    Spacer()
+                    NotchCircleControlButton(systemName: "doc.on.doc", iconSize: 9.5, diameter: 22) {
+                        clipboard.copyToPasteboard(entry.text)
+                    }
+                }
+            }
+        }
+        .padding(9)
+        .frame(width: 146, height: 92, alignment: .topLeading)
+        .notchCard(cornerRadius: NotchTheme.Radius.card, isHovered: hover.isHovered)
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
     }
 }

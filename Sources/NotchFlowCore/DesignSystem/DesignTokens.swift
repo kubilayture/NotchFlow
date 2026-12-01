@@ -1,54 +1,54 @@
+import Observation
 import SwiftUI
 
-/// Single source of truth for NotchFlow's Obsidian + Luminous Glass design system.
-/// Shared across every notch module, Peek HUD, Onboarding, and Settings so every screen speaks one cohesive visual language.
+/// Single source of truth for NotchFlow's Studio Obsidian + Luminous Glass design system.
+/// Shared across every notch module, Peek HUD, Onboarding, and Settings.
 public enum NotchTheme {
     // MARK: - Semantic Luminous Accent Palette
     public enum Accent {
-        /// Primary brand & hover-left glow, Live Activity, links
         public static let cyan = Color(red: 0.22, green: 0.78, blue: 1.00)
-        /// Primary interactive action (AirDrop, QR, Screenshot)
-        public static let blue = Color(red: 0.24, green: 0.56, blue: 1.00)
-        /// Hover-right glow, Appearance toggle, Vision AI magic actions
+        public static let blue = Color(red: 0.29, green: 0.64, blue: 1.00)
         public static let indigo = Color(red: 0.56, green: 0.48, blue: 1.00)
-        /// Focus timer, Keep Awake, warm highlights
-        public static let amber = Color(red: 1.00, green: 0.66, blue: 0.22)
-        /// Live camera, Join Meeting, Battery charging, Success
-        public static let emerald = Color(red: 0.22, green: 0.82, blue: 0.48)
-        /// Calendar dot, Lock Screen, destructive stop
-        public static let crimson = Color(red: 1.00, green: 0.34, blue: 0.36)
-        /// Hover-center crisp highlight
-        public static let ice = Color(red: 0.68, green: 0.92, blue: 1.00)
-        /// Mirror soft ring light
+        public static let amber = Color(red: 1.00, green: 0.64, blue: 0.18)
+        public static let emerald = Color(red: 0.20, green: 0.83, blue: 0.58)
+        public static let crimson = Color(red: 1.00, green: 0.35, blue: 0.38)
+        public static let rose = Color(red: 0.98, green: 0.28, blue: 0.46)
+        public static let spotify = Color(red: 0.12, green: 0.84, blue: 0.38)
+        public static let ice = Color(red: 0.70, green: 0.93, blue: 1.00)
         public static let ringLight = Color(red: 1.00, green: 0.95, blue: 0.86)
     }
 
     // MARK: - Surface & Ink Hierarchy
     public enum Surface {
         public static let obsidian = Color.black
+        public static let cardTopFill = Color.white.opacity(0.095)
+        public static let cardBottomFill = Color.white.opacity(0.055)
         public static let cardFill = Color.white.opacity(0.075)
-        public static let cardStroke = Color.white.opacity(0.10)
-        public static let subtleFill = Color.white.opacity(0.05)
-        public static let subtleStroke = Color.white.opacity(0.075)
-        public static let elevatedFill = Color.white.opacity(0.12)
-        public static let elevatedStroke = Color.white.opacity(0.16)
-        public static let strokeWidth: CGFloat = 0.6
+        public static let cardStroke = Color.white.opacity(0.11)
+        public static let cardTopStroke = Color.white.opacity(0.17)
+        public static let cardBottomStroke = Color.white.opacity(0.05)
+        public static let subtleFill = Color.white.opacity(0.045)
+        public static let subtleStroke = Color.white.opacity(0.08)
+        public static let elevatedFill = Color.white.opacity(0.13)
+        public static let elevatedStroke = Color.white.opacity(0.18)
+        public static let hairline = Color.white.opacity(0.15)
+        public static let strokeWidth: CGFloat = 0.65
     }
 
     public enum Ink {
         public static let primary = Color.white
         public static let secondary = Color.white.opacity(0.68)
-        public static let tertiary = Color.white.opacity(0.50)
-        public static let muted = Color.white.opacity(0.38)
+        public static let tertiary = Color.white.opacity(0.48)
+        public static let muted = Color.white.opacity(0.34)
     }
 
     // MARK: - Corner Radii
     public enum Radius {
-        public static let card: CGFloat = 12
+        public static let card: CGFloat = 13
         public static let row: CGFloat = 10
         public static let compact: CGFloat = 8
-        public static let media: CGFloat = 12
-        public static let preview: CGFloat = 15
+        public static let artwork: CGFloat = 20
+        public static let preview: CGFloat = 16
     }
 
     // MARK: - Unified Module Layout Spacing
@@ -62,20 +62,128 @@ public enum NotchTheme {
 
     // MARK: - Unified Typography Scale
     public enum Typography {
-        public static let heroTitle = Font.system(size: 14, weight: .semibold)
+        public static let heroTitle = Font.system(size: 14.5, weight: .semibold)
         public static let sectionHeader = Font.system(size: 11, weight: .semibold)
         public static let cardTitle = Font.system(size: 12, weight: .semibold)
         public static let body = Font.system(size: 11.5, weight: .medium)
-        public static let caption = Font.system(size: 10, weight: .medium)
+        public static let caption = Font.system(size: 10.5, weight: .medium)
         public static let micro = Font.system(size: 9.5, weight: .semibold)
         public static let mono = Font.system(size: 11, weight: .semibold, design: .monospaced)
-        public static let timerDisplay = Font.system(size: 18, weight: .bold, design: .rounded)
+        public static let timerHero = Font.system(size: 36, weight: .bold, design: .rounded)
+        public static let dateHero = Font.system(size: 28, weight: .bold, design: .rounded)
     }
 }
 
-// MARK: - Reusable Unified Notch UI Primitives
+// MARK: - Hover State Helper (Avoids @State macro for CommandLineTools compatibility)
 
-/// Standardized section header bar used inside Notch modules (Shelf, Clipboard, Calendar, QuickTools picker).
+@MainActor
+@Observable
+public final class HoverTrackingState {
+    public var isHovered: Bool = false
+    public init() {}
+}
+
+// MARK: - Reusable Unified Studio Primitives
+
+/// Razor-thin vertical hairline divider separating dual-column studio modules (Focus, Shelf, Calendar).
+public struct NotchVerticalDivider: View {
+    public let height: CGFloat
+
+    public init(height: CGFloat = 104) {
+        self.height = height
+    }
+
+    public var body: some View {
+        Rectangle()
+            .fill(
+                LinearGradient(
+                    colors: [
+                        Color.white.opacity(0.02),
+                        NotchTheme.Surface.hairline,
+                        NotchTheme.Surface.hairline,
+                        Color.white.opacity(0.02)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .frame(width: 1, height: height)
+    }
+}
+
+/// DynamicLake-inspired tactile circular icon control with smooth hover halo bloom and spring press feedback.
+public struct NotchCircleControlButton: View {
+    public let systemName: String
+    public let iconSize: CGFloat
+    public let diameter: CGFloat
+    public let prominent: Bool
+    public let tint: Color
+    public let action: () -> Void
+
+    private let hover = HoverTrackingState()
+
+    public init(
+        systemName: String,
+        iconSize: CGFloat = 14,
+        diameter: CGFloat = 32,
+        prominent: Bool = false,
+        tint: Color = .white,
+        action: @escaping () -> Void
+    ) {
+        self.systemName = systemName
+        self.iconSize = iconSize
+        self.diameter = diameter
+        self.prominent = prominent
+        self.tint = tint
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: iconSize, weight: .semibold))
+                .foregroundStyle(prominent ? .white : (hover.isHovered ? .white : tint.opacity(0.88)))
+                .contentTransition(.symbolEffect(.replace))
+                .frame(width: diameter, height: diameter)
+                .background {
+                    if prominent {
+                        Circle()
+                            .fill(tint == .white ? Color.white.opacity(hover.isHovered ? 0.22 : 0.16) : tint.opacity(hover.isHovered ? 0.96 : 0.86))
+                            .overlay(
+                                Circle().stroke(
+                                    Color.white.opacity(hover.isHovered ? 0.30 : 0.18),
+                                    lineWidth: NotchTheme.Surface.strokeWidth
+                                )
+                            )
+                            .shadow(
+                                color: (tint == .white ? Color.clear : tint.opacity(hover.isHovered ? 0.45 : 0.25)),
+                                radius: 8,
+                                y: 2
+                            )
+                    } else {
+                        Circle()
+                            .fill(Color.white.opacity(hover.isHovered ? 0.14 : 0.0))
+                            .overlay(
+                                Circle().stroke(
+                                    Color.white.opacity(hover.isHovered ? 0.16 : 0.0),
+                                    lineWidth: NotchTheme.Surface.strokeWidth
+                                )
+                            )
+                    }
+                }
+                .scaleEffect(hover.isHovered ? 1.06 : 1.0)
+                .contentShape(Circle())
+        }
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.88))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
+    }
+}
+
+/// Standardized section header bar used inside Notch modules.
 public struct NotchSectionHeader<Trailing: View>: View {
     public let icon: String
     public let accent: Color
@@ -115,7 +223,7 @@ public extension NotchSectionHeader where Trailing == EmptyView {
     }
 }
 
-/// Consistent pill button used across all notch views (AirDrop, Clear, Join, QR, Back, Stop, etc.).
+/// Consistent pill button used across all notch views.
 public struct NotchPillButton: View {
     public enum Tone {
         case neutral
@@ -129,6 +237,8 @@ public struct NotchPillButton: View {
     public let tone: Tone
     public let compact: Bool
     public let action: () -> Void
+
+    private let hover = HoverTrackingState()
 
     public init(
         _ title: String,
@@ -146,7 +256,7 @@ public struct NotchPillButton: View {
 
     private var foreground: Color {
         switch tone {
-        case .neutral: return NotchTheme.Ink.secondary
+        case .neutral: return hover.isHovered ? NotchTheme.Ink.primary : NotchTheme.Ink.secondary
         case .tinted(let c): return c
         case .solid: return .white
         case .destructive: return NotchTheme.Accent.crimson
@@ -155,19 +265,19 @@ public struct NotchPillButton: View {
 
     private var fill: Color {
         switch tone {
-        case .neutral: return NotchTheme.Surface.cardFill
-        case .tinted(let c): return c.opacity(0.18)
-        case .solid(let c): return c.opacity(0.86)
-        case .destructive: return NotchTheme.Accent.crimson.opacity(0.18)
+        case .neutral: return Color.white.opacity(hover.isHovered ? 0.13 : 0.08)
+        case .tinted(let c): return c.opacity(hover.isHovered ? 0.24 : 0.16)
+        case .solid(let c): return c.opacity(hover.isHovered ? 0.96 : 0.86)
+        case .destructive: return NotchTheme.Accent.crimson.opacity(hover.isHovered ? 0.25 : 0.17)
         }
     }
 
     private var stroke: Color {
         switch tone {
-        case .neutral: return NotchTheme.Surface.cardStroke
-        case .tinted(let c): return c.opacity(0.36)
-        case .solid: return Color.white.opacity(0.22)
-        case .destructive: return NotchTheme.Accent.crimson.opacity(0.38)
+        case .neutral: return Color.white.opacity(hover.isHovered ? 0.18 : 0.10)
+        case .tinted(let c): return c.opacity(0.38)
+        case .solid: return Color.white.opacity(0.24)
+        case .destructive: return NotchTheme.Accent.crimson.opacity(0.40)
         }
     }
 
@@ -192,30 +302,50 @@ public struct NotchPillButton: View {
             .contentShape(Capsule())
         }
         .buttonStyle(NotchInteractiveButtonStyle())
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
     }
 }
 
-/// Standardized translucent glass card surface for all notch modules.
+/// Top-lit dark obsidian glass card modifier shared across all notch views.
 public struct NotchCardModifier: ViewModifier {
     public let cornerRadius: CGFloat
     public let accent: Color?
     public let isActive: Bool
+    public let isHovered: Bool
 
     public func body(content: Content) -> some View {
-        let fill: Color = (isActive && accent != nil)
-            ? accent!.opacity(0.14)
-            : NotchTheme.Surface.cardFill
-        let stroke: Color = (isActive && accent != nil)
-            ? accent!.opacity(0.45)
-            : NotchTheme.Surface.cardStroke
+        let baseGrad = LinearGradient(
+            colors: isActive && accent != nil
+                ? [accent!.opacity(isHovered ? 0.22 : 0.17), accent!.opacity(0.09)]
+                : [
+                    Color.white.opacity(isHovered ? 0.12 : 0.085),
+                    Color.white.opacity(isHovered ? 0.075 : 0.050)
+                ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+        let borderGrad = LinearGradient(
+            colors: isActive && accent != nil
+                ? [accent!.opacity(0.55), accent!.opacity(0.22)]
+                : [
+                    Color.white.opacity(isHovered ? 0.24 : 0.15),
+                    Color.white.opacity(0.05)
+                ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
 
         content
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(fill)
+                    .fill(baseGrad)
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .stroke(stroke, lineWidth: NotchTheme.Surface.strokeWidth)
+                            .stroke(borderGrad, lineWidth: NotchTheme.Surface.strokeWidth)
                     )
             )
     }
@@ -225,9 +355,10 @@ public extension View {
     func notchCard(
         cornerRadius: CGFloat = NotchTheme.Radius.card,
         accent: Color? = nil,
-        isActive: Bool = false
+        isActive: Bool = false,
+        isHovered: Bool = false
     ) -> some View {
-        modifier(NotchCardModifier(cornerRadius: cornerRadius, accent: accent, isActive: isActive))
+        modifier(NotchCardModifier(cornerRadius: cornerRadius, accent: accent, isActive: isActive, isHovered: isHovered))
     }
 
     func notchModulePadding() -> some View {

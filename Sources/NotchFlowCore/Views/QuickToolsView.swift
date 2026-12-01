@@ -1,5 +1,7 @@
 import SwiftUI
 
+/// Studio Control Center 2x2 Quick Tools with top-lit glass tiles, hover halo blooms,
+/// and inline Keep Awake duration selector.
 public struct QuickToolsView: View {
     public let tools: QuickToolsController
     public let isExpanded: Bool
@@ -13,14 +15,14 @@ public struct QuickToolsView: View {
         Group {
             if tools.isShowingKeepAwakePicker {
                 keepAwakeDurationPicker
-                    .transition(.opacity)
+                    .transition(.opacity.combined(with: .scale(scale: 0.97)))
             } else {
                 toolsGrid
                     .transition(.opacity)
             }
         }
         .notchModulePadding()
-        .animation(.snappy(duration: 0.2), value: tools.isShowingKeepAwakePicker)
+        .animation(AnimationTokens.tabSwitch, value: tools.isShowingKeepAwakePicker)
     }
 
     private var toolsGrid: some View {
@@ -28,7 +30,7 @@ public struct QuickToolsView: View {
             HStack(spacing: NotchTheme.Padding.itemGap) {
                 keepAwakeTile
 
-                toolTile(
+                QuickToolStudioTile(
                     icon: tools.isDarkMode ? "moon.stars.fill" : "sun.max.fill",
                     title: tools.isDarkMode ? L10n.t("Koyu Tema", "Dark Mode") : L10n.t("Açık Tema", "Light Mode"),
                     subtitle: L10n.t("Görünümü değiştir", "Toggle appearance"),
@@ -40,7 +42,7 @@ public struct QuickToolsView: View {
             }
 
             HStack(spacing: NotchTheme.Padding.itemGap) {
-                toolTile(
+                QuickToolStudioTile(
                     icon: "camera.viewfinder",
                     title: L10n.t("Ekran Görüntüsü", "Screenshot"),
                     subtitle: L10n.t("Alan seç & panoya kopyala", "Select area & copy"),
@@ -50,7 +52,7 @@ public struct QuickToolsView: View {
                     tools.captureAreaScreenshotToClipboard()
                 }
 
-                toolTile(
+                QuickToolStudioTile(
                     icon: "lock.fill",
                     title: L10n.t("Ekranı Kilitle", "Lock Screen"),
                     subtitle: L10n.t("Anında kilitle", "Lock immediately"),
@@ -67,7 +69,7 @@ public struct QuickToolsView: View {
     private var keepAwakeTile: some View {
         if isExpanded && tools.isKeepAwakeActive && tools.keepAwakeEndDate != nil {
             TimelineView(.periodic(from: .now, by: 1.0)) { ctx in
-                toolTile(
+                QuickToolStudioTile(
                     icon: "cup.and.saucer.fill",
                     title: L10n.t("Uyanık Tut", "Keep Awake"),
                     subtitle: tools.remainingKeepAwakeText(at: ctx.date),
@@ -78,7 +80,7 @@ public struct QuickToolsView: View {
                 }
             }
         } else {
-            toolTile(
+            QuickToolStudioTile(
                 icon: tools.isKeepAwakeActive ? "cup.and.saucer.fill" : "cup.and.saucer",
                 title: L10n.t("Uyanık Tut", "Keep Awake"),
                 subtitle: tools.remainingKeepAwakeText(),
@@ -114,24 +116,93 @@ public struct QuickToolsView: View {
 
             HStack(spacing: 7) {
                 ForEach(topRow) { duration in
-                    durationPill(duration)
+                    KeepAwakeDurationChip(
+                        duration: duration,
+                        isSelected: tools.isKeepAwakeActive && tools.keepAwakeDuration == duration
+                    ) {
+                        tools.startKeepAwake(duration: duration)
+                    }
                 }
             }
 
             HStack(spacing: 7) {
                 ForEach(bottomRow) { duration in
-                    durationPill(duration)
+                    KeepAwakeDurationChip(
+                        duration: duration,
+                        isSelected: tools.isKeepAwakeActive && tools.keepAwakeDuration == duration
+                    ) {
+                        tools.startKeepAwake(duration: duration)
+                    }
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
+}
 
-    private func durationPill(_ duration: KeepAwakeDuration) -> some View {
-        let isSelected = tools.isKeepAwakeActive && tools.keepAwakeDuration == duration
-        return Button {
-            tools.startKeepAwake(duration: duration)
-        } label: {
+private struct QuickToolStudioTile: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    let isActive: Bool
+    let accent: Color
+    let action: () -> Void
+
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle()
+                        .fill(isActive ? accent.opacity(0.28) : Color.white.opacity(hover.isHovered ? 0.16 : 0.10))
+                        .frame(width: 34, height: 34)
+                    Image(systemName: icon)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(isActive ? accent : (hover.isHovered ? .white : NotchTheme.Ink.primary.opacity(0.86)))
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .scaleEffect(hover.isHovered ? 1.05 : 1.0)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(NotchTheme.Typography.cardTitle)
+                        .foregroundStyle(NotchTheme.Ink.primary)
+                        .lineLimit(1)
+                    Text(subtitle)
+                        .font(NotchTheme.Typography.micro)
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .foregroundStyle(isActive ? accent.opacity(0.90) : NotchTheme.Ink.tertiary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 11)
+            .frame(maxWidth: .infinity)
+            .frame(height: 54)
+            .notchCard(cornerRadius: NotchTheme.Radius.card, accent: accent, isActive: isActive, isHovered: hover.isHovered)
+            .contentShape(RoundedRectangle(cornerRadius: NotchTheme.Radius.card, style: .continuous))
+        }
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.96))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
+    }
+}
+
+private struct KeepAwakeDurationChip: View {
+    let duration: KeepAwakeDuration
+    let isSelected: Bool
+    let action: () -> Void
+
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        Button(action: action) {
             Text(duration.shortTitle)
                 .font(NotchTheme.Typography.body)
                 .foregroundStyle(isSelected ? Color.black : NotchTheme.Ink.primary.opacity(0.92))
@@ -139,58 +210,21 @@ public struct QuickToolsView: View {
                 .frame(height: 36)
                 .background(
                     RoundedRectangle(cornerRadius: NotchTheme.Radius.row, style: .continuous)
-                        .fill(isSelected ? NotchTheme.Accent.amber : NotchTheme.Surface.cardFill)
+                        .fill(isSelected ? NotchTheme.Accent.amber : Color.white.opacity(hover.isHovered ? 0.14 : 0.08))
                         .overlay(
                             RoundedRectangle(cornerRadius: NotchTheme.Radius.row, style: .continuous)
                                 .stroke(
-                                    isSelected ? NotchTheme.Accent.amber : NotchTheme.Surface.cardStroke,
+                                    isSelected ? NotchTheme.Accent.amber : Color.white.opacity(hover.isHovered ? 0.22 : 0.11),
                                     lineWidth: NotchTheme.Surface.strokeWidth
                                 )
                         )
                 )
         }
-        .buttonStyle(NotchInteractiveButtonStyle())
-    }
-
-    private func toolTile(
-        icon: String,
-        title: String,
-        subtitle: String,
-        isActive: Bool,
-        accent: Color,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                ZStack {
-                    Circle()
-                        .fill(isActive ? accent.opacity(0.26) : NotchTheme.Surface.elevatedFill)
-                        .frame(width: 32, height: 32)
-                    Image(systemName: icon)
-                        .font(.system(size: 13.5, weight: .semibold))
-                        .foregroundStyle(isActive ? accent : NotchTheme.Ink.primary.opacity(0.88))
-                }
-
-                VStack(alignment: .leading, spacing: 1.5) {
-                    Text(title)
-                        .font(NotchTheme.Typography.body)
-                        .foregroundStyle(NotchTheme.Ink.primary)
-                        .lineLimit(1)
-                    Text(subtitle)
-                        .font(NotchTheme.Typography.micro)
-                        .monospacedDigit()
-                        .foregroundStyle(NotchTheme.Ink.tertiary)
-                        .lineLimit(1)
-                }
-
-                Spacer(minLength: 0)
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.95))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
             }
-            .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity)
-            .frame(height: 54)
-            .notchCard(cornerRadius: NotchTheme.Radius.card, accent: accent, isActive: isActive)
-            .contentShape(RoundedRectangle(cornerRadius: NotchTheme.Radius.card, style: .continuous))
         }
-        .buttonStyle(NotchInteractiveButtonStyle())
     }
 }

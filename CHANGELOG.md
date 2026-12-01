@@ -2,6 +2,16 @@
 
 All notable changes to **NotchFlow** will be documented in this file.
 
+## [1.1.0] - 2026-12-02
+
+### Changed & Improved
+- **Studio Media Player Redesign:** Large `118×118` squircle album artwork with circular source badge (Spotify / Apple Music / Media) on the left, paired with title, artist, living 5-bar waveform, interactive scrubber, and hover-halo transport controls on the right.
+- **Dual-Column Studio Focus / Pomodoro:** Bold `36 pt` tabular `numericText` countdown, mode capsule, glowing linear progress bar, and circular controls separated by a vertical hairline from a 4-preset rail.
+- **Dual-Zone Smart Shelf & AirDrop Dock:** Dedicated 1-tap AirDrop launchpad column alongside the drag-and-drop file stage with top-lit dark glass cards.
+- **Editorial Calendar & Live Activity Stage:** Left date pillar (`EEE | MMM` + large day + 3-day strip) paired with Live Activity progress bar and vertical-accent meeting rows with 1-tap Join.
+- **Smart Clipboard Card Gallery:** Horizontally scrollable elevated cards for `#Hex` color swatches, URLs (1-tap QR), captured screenshots (1-tap send to Shelf), and text snippets.
+- **Refined Motion & Micro-Interactions:** Top-lit smoked glass cards, hover-bloom circular icon controls (`NotchCircleControlButton`), symbol-replace transitions, Settings gear hover rotation, and harmonized expanded heights across tabs.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

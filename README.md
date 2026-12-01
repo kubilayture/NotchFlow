@@ -49,12 +49,12 @@
 | **Calendar & Live Activity** | EventKit upcoming events with 1-tap **Join** for Zoom, Google Meet, Microsoft Teams, Webex, and Slack Huddles — plus **Live Activity IPC** (`DistributedNotificationCenter`) and pinned macOS Shortcuts. |
 
 <p align="center">
+  <img src="docs/assets/focus.png" width="48%" alt="Focus & Pomodoro Timer" />
   <img src="docs/assets/tools.png" width="48%" alt="Quick Tools" />
-  <img src="docs/assets/clipboard.png" width="48%" alt="Smart Clipboard" />
 </p>
 <p align="center">
+  <img src="docs/assets/clipboard.png" width="48%" alt="Smart Clipboard" />
   <img src="docs/assets/calendar.png" width="48%" alt="Calendar and Live Activity" />
-  <img src="docs/assets/onboarding.png" width="48%" alt="Setup Walkthrough" />
 </p>
 
 ## Requirements

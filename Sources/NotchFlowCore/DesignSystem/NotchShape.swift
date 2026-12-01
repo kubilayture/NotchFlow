@@ -504,15 +504,17 @@ public struct NotchBorderShape: Shape {
 }
 
 public enum AnimationTokens {
-    public static let expandSpring = Animation.spring(response: 0.38, dampingFraction: 0.74, blendDuration: 0.06)
-    public static let collapseSpring = Animation.spring(response: 0.26, dampingFraction: 0.86, blendDuration: 0.05)
-    public static let peekSpring = Animation.spring(response: 0.32, dampingFraction: 0.78, blendDuration: 0.04)
-    public static let tabMorph = Animation.spring(response: 0.34, dampingFraction: 0.78, blendDuration: 0.05)
-    public static let tabSwitch = Animation.spring(response: 0.28, dampingFraction: 0.80)
+    public static let expandSpring = Animation.spring(response: 0.40, dampingFraction: 0.76, blendDuration: 0.06)
+    public static let collapseSpring = Animation.spring(response: 0.27, dampingFraction: 0.88, blendDuration: 0.05)
+    public static let peekSpring = Animation.spring(response: 0.34, dampingFraction: 0.78, blendDuration: 0.04)
+    public static let tabMorph = Animation.spring(response: 0.34, dampingFraction: 0.80, blendDuration: 0.05)
+    public static let tabSwitch = Animation.spring(response: 0.30, dampingFraction: 0.82)
+    public static let contentReveal = Animation.spring(response: 0.36, dampingFraction: 0.82)
+    public static let hoverMicro = Animation.spring(response: 0.20, dampingFraction: 0.76)
 
-    public static let liquidTrack = Animation.interactiveSpring(response: 0.22, dampingFraction: 0.64, blendDuration: 0.06)
-    public static let liquidRelease = Animation.spring(response: 0.44, dampingFraction: 0.58, blendDuration: 0.08)
-    public static let microPress = Animation.spring(response: 0.16, dampingFraction: 0.70)
+    public static let liquidTrack = Animation.interactiveSpring(response: 0.22, dampingFraction: 0.66, blendDuration: 0.06)
+    public static let liquidRelease = Animation.spring(response: 0.44, dampingFraction: 0.60, blendDuration: 0.08)
+    public static let microPress = Animation.spring(response: 0.16, dampingFraction: 0.72)
 }
 
 /// Compact, balanced-wing iPhone Dynamic Island geometry.
@@ -559,19 +561,19 @@ public enum NotchDimensions {
         let width = expandedWidth(notchWidth: notchWidth, leftTabs: leftTabs, rightTabs: rightTabs)
         switch tab {
         case .home:
-            return CGSize(width: width, height: headerHeight + 150)
+            return CGSize(width: width, height: headerHeight + 148)
         case .mirror:
-            return CGSize(width: width, height: headerHeight + 194)
+            return CGSize(width: width, height: headerHeight + 188)
         case .shelf:
-            return CGSize(width: width, height: headerHeight + 154)
+            return CGSize(width: width, height: headerHeight + 148)
         case .focus:
-            return CGSize(width: width, height: headerHeight + 156)
+            return CGSize(width: width, height: headerHeight + 148)
         case .tools:
-            return CGSize(width: width, height: headerHeight + 154)
+            return CGSize(width: width, height: headerHeight + 148)
         case .clipboard:
-            return CGSize(width: width, height: headerHeight + 168)
+            return CGSize(width: width, height: headerHeight + 150)
         case .calendar:
-            return CGSize(width: width, height: headerHeight + 158)
+            return CGSize(width: width, height: headerHeight + 150)
         }
     }
 

@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// Studio Pomodoro & Deep Focus stage inspired by crisp hardware timers:
+/// Bold tabular countdown + mode badge + glowing progress bar on the left,
+/// separated by a vertical hairline from a compact 4-preset selector rail on the right.
 public struct FocusView: View {
     public let focus: FocusTimerController
     public let isExpanded: Bool
@@ -23,114 +26,144 @@ public struct FocusView: View {
         let progress = focus.progress(at: now)
         let accent: Color = focus.selectedPreset == .break5
             ? NotchTheme.Accent.emerald
-            : NotchTheme.Accent.amber
+            : NotchTheme.Accent.blue
 
-        return HStack(spacing: 16) {
-            ZStack {
-                Circle()
-                    .stroke(NotchTheme.Surface.elevatedFill, lineWidth: 5)
-                Circle()
-                    .trim(from: 0, to: max(0.02, progress))
-                    .stroke(accent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .shadow(color: accent.opacity(focus.isRunning ? 0.50 : 0.14), radius: 6)
-
-                VStack(spacing: 1) {
-                    Text(focus.formattedRemaining(at: now))
-                        .font(NotchTheme.Typography.timerDisplay)
-                        .monospacedDigit()
-                        .foregroundStyle(NotchTheme.Ink.primary)
-                    Text(focus.selectedPreset.sessionTitle)
-                        .font(NotchTheme.Typography.micro)
-                        .foregroundStyle(NotchTheme.Ink.tertiary)
-                }
-            }
-            .frame(width: 86, height: 86)
-
-            VStack(alignment: .leading, spacing: 10) {
+        return HStack(spacing: 14) {
+            VStack(spacing: 0) {
+                // Status mode pill
                 HStack(spacing: 5) {
-                    ForEach(FocusPreset.allCases) { preset in
-                        let selected = focus.selectedPreset == preset
-                        Button {
-                            focus.selectPreset(preset)
-                        } label: {
-                            Text(preset.label)
-                                .font(NotchTheme.Typography.caption)
-                                .monospacedDigit()
-                                .foregroundStyle(selected ? NotchTheme.Ink.primary : NotchTheme.Ink.secondary)
-                                .padding(.horizontal, 9)
-                                .frame(height: 24)
-                                .background(
-                                    Capsule()
-                                        .fill(selected ? accent.opacity(0.28) : NotchTheme.Surface.cardFill)
-                                        .overlay(
-                                            Capsule().stroke(
-                                                selected ? accent.opacity(0.60) : NotchTheme.Surface.cardStroke,
-                                                lineWidth: NotchTheme.Surface.strokeWidth
-                                            )
-                                        )
-                                )
+                    Circle()
+                        .fill(accent)
+                        .frame(width: 5.5, height: 5.5)
+                        .shadow(color: accent.opacity(focus.isRunning ? 0.85 : 0.2), radius: 3)
+                    Text(focus.selectedPreset.sessionTitle)
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundStyle(accent)
+                }
+                .padding(.horizontal, 10)
+                .frame(height: 22)
+                .background(
+                    Capsule()
+                        .fill(accent.opacity(0.14))
+                        .overlay(Capsule().stroke(accent.opacity(0.32), lineWidth: NotchTheme.Surface.strokeWidth))
+                )
+
+                Spacer(minLength: 6)
+
+                // Hero tabular countdown + razor-clean progress underline
+                VStack(spacing: 5) {
+                    Text(focus.formattedRemaining(at: now))
+                        .font(NotchTheme.Typography.timerHero)
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .foregroundStyle(focus.isRunning ? accent : NotchTheme.Ink.primary)
+                        .shadow(color: focus.isRunning ? accent.opacity(0.28) : .clear, radius: 10)
+                        .animation(AnimationTokens.tabSwitch, value: focus.isRunning)
+
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(Color.white.opacity(0.13))
+                            Capsule()
+                                .fill(accent)
+                                .frame(width: max(4, geo.size.width * progress))
+                                .shadow(color: accent.opacity(0.55), radius: 4)
                         }
-                        .buttonStyle(NotchInteractiveButtonStyle())
                     }
+                    .frame(width: 146, height: 3)
                 }
 
-                HStack(spacing: 7) {
-                    Button {
-                        focus.toggleStartPause()
-                    } label: {
-                        Label(
-                            focus.isRunning ? L10n.t("Duraklat", "Pause") : L10n.t("Başlat", "Start"),
-                            systemImage: focus.isRunning ? "pause.fill" : "play.fill"
-                        )
-                        .font(NotchTheme.Typography.body)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 30)
-                        .background(
-                            Capsule()
-                                .fill(focus.isRunning ? NotchTheme.Surface.elevatedFill : accent.opacity(0.86))
-                                .overlay(Capsule().stroke(Color.white.opacity(0.20), lineWidth: NotchTheme.Surface.strokeWidth))
-                        )
-                    }
-                    .buttonStyle(NotchInteractiveButtonStyle())
+                Spacer(minLength: 8)
 
-                    Button {
-                        focus.addMinutes(5)
-                    } label: {
-                        Text(L10n.t("+5 dk", "+5m"))
-                            .font(NotchTheme.Typography.caption)
-                            .monospacedDigit()
-                            .foregroundStyle(NotchTheme.Ink.primary.opacity(0.88))
-                            .padding(.horizontal, 10)
-                            .frame(height: 30)
-                            .background(
-                                Capsule()
-                                    .fill(NotchTheme.Surface.cardFill)
-                                    .overlay(Capsule().stroke(NotchTheme.Surface.cardStroke, lineWidth: NotchTheme.Surface.strokeWidth))
-                            )
-                    }
-                    .buttonStyle(NotchInteractiveButtonStyle())
-
-                    Button {
+                // Centered studio transport controls
+                HStack(spacing: 14) {
+                    NotchCircleControlButton(
+                        systemName: "arrow.counterclockwise",
+                        iconSize: 12,
+                        diameter: 30
+                    ) {
                         focus.reset()
-                    } label: {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(NotchTheme.Ink.secondary)
-                            .frame(width: 30, height: 30)
-                            .background(
-                                Circle()
-                                    .fill(NotchTheme.Surface.cardFill)
-                                    .overlay(Circle().stroke(NotchTheme.Surface.cardStroke, lineWidth: NotchTheme.Surface.strokeWidth))
-                            )
                     }
-                    .buttonStyle(NotchInteractiveButtonStyle())
                     .help(L10n.t("Sıfırla", "Reset"))
+
+                    NotchCircleControlButton(
+                        systemName: focus.isRunning ? "pause.fill" : "play.fill",
+                        iconSize: 15,
+                        diameter: 36,
+                        prominent: true,
+                        tint: accent
+                    ) {
+                        focus.toggleStartPause()
+                    }
+
+                    NotchPillButton(L10n.t("+5 dk", "+5m"), tone: .neutral) {
+                        focus.addMinutes(5)
+                    }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            NotchVerticalDivider(height: 108)
+
+            // Right compact preset rail
+            VStack(spacing: 5) {
+                ForEach(FocusPreset.allCases) { preset in
+                    FocusPresetRow(
+                        preset: preset,
+                        isSelected: focus.selectedPreset == preset,
+                        accent: preset == .break5 ? NotchTheme.Accent.emerald : NotchTheme.Accent.blue
+                    ) {
+                        withAnimation(AnimationTokens.tabSwitch) {
+                            focus.selectPreset(preset)
+                        }
+                    }
+                }
+            }
+            .frame(width: 148)
         }
         .notchModulePadding()
+    }
+}
+
+private struct FocusPresetRow: View {
+    let preset: FocusPreset
+    let isSelected: Bool
+    let accent: Color
+    let action: () -> Void
+
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(isSelected ? accent : Color.white.opacity(0.24))
+                    .frame(width: 5, height: 5)
+                Text(preset.sessionTitle)
+                    .font(.system(size: 10.5, weight: isSelected ? .semibold : .medium))
+                    .foregroundStyle(isSelected ? NotchTheme.Ink.primary : NotchTheme.Ink.secondary)
+                    .lineLimit(1)
+                Spacer(minLength: 2)
+                Text(preset.label)
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(isSelected ? accent : NotchTheme.Ink.tertiary)
+            }
+            .padding(.horizontal, 8)
+            .frame(height: 25)
+            .notchCard(
+                cornerRadius: NotchTheme.Radius.compact,
+                accent: accent,
+                isActive: isSelected,
+                isHovered: hover.isHovered
+            )
+            .contentShape(RoundedRectangle(cornerRadius: NotchTheme.Radius.compact, style: .continuous))
+        }
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.96))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
     }
 }

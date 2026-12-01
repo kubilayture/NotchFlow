@@ -137,7 +137,7 @@ public struct NotchRootView: View {
                 case .mirror:
                     return NotchTheme.Accent.emerald
                 case .focus:
-                    return NotchTheme.Accent.amber
+                    return focus.selectedPreset == .break5 ? NotchTheme.Accent.emerald : NotchTheme.Accent.blue
                 case .tools:
                     return tools.isKeepAwakeActive ? NotchTheme.Accent.amber : .white
                 case .clipboard:
@@ -209,16 +209,16 @@ public struct NotchRootView: View {
             shape.fill(
                 RadialGradient(
                     colors: [
-                        media.accentColor.opacity(0.20),
-                        media.accentColor.opacity(0.06),
+                        media.accentColor.opacity(0.24),
+                        media.accentColor.opacity(0.08),
                         Color.clear
                     ],
                     center: UnitPoint(
-                        x: 0.14 + effectiveDeformation.focusX * 0.03,
-                        y: 0.54
+                        x: 0.17 + effectiveDeformation.focusX * 0.03,
+                        y: 0.56
                     ),
-                    startRadius: 8,
-                    endRadius: 200
+                    startRadius: 10,
+                    endRadius: 215
                 )
             )
             .allowsHitTesting(false)
@@ -377,7 +377,10 @@ public struct NotchRootView: View {
                 expandedBody
                     .id(store.state.activeTab)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .transition(.opacity)
+                    .transition(.asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.975, anchor: .top)),
+                        removal: .opacity
+                    ))
             }
         }
     }
@@ -518,19 +521,8 @@ public struct NotchRootView: View {
                     iconTabButton(tab)
                 }
 
-                Button(action: onOpenSettings) {
-                    Image(systemName: "gearshape.fill")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.white.opacity(0.66))
-                        .frame(width: 24, height: 24)
-                        .background(
-                            Circle()
-                                .fill(Color.white.opacity(0.08))
-                                .overlay(Circle().stroke(Color.white.opacity(0.08), lineWidth: 0.5))
-                        )
-                }
-                .buttonStyle(NotchInteractiveButtonStyle())
-                .help(L10n.t("NotchFlow Ayarları", "NotchFlow Settings"))
+                NotchSettingsGearButton(action: onOpenSettings)
+                    .help(L10n.t("NotchFlow Ayarları", "NotchFlow Settings"))
             }
             .padding(.trailing, 8)
             .frame(width: wingWidth, height: height, alignment: .trailing)
@@ -543,54 +535,24 @@ public struct NotchRootView: View {
         let isSelected = store.state.activeTab == tab
         let badgeCount = (tab == .shelf) ? shelf.items.count : 0
         let hasLiveDot: Color? = {
-            if tab == .focus && focus.isRunning { return NotchTheme.Accent.amber }
+            if tab == .focus && focus.isRunning { return NotchTheme.Accent.blue }
             if tab == .calendar && liveActivity.currentActivity != nil { return NotchTheme.Accent.cyan }
             if tab == .calendar && calendar.nextEvent != nil { return NotchTheme.Accent.crimson }
             if tab == .tools && tools.isKeepAwakeActive { return NotchTheme.Accent.amber }
             return nil
         }()
 
-        return Button {
-            store.send(.selectTab(tab))
-        } label: {
-            ZStack(alignment: .topTrailing) {
-                HStack(spacing: 3) {
-                    Image(systemName: tab.systemImage)
-                        .font(.system(size: 11, weight: .semibold))
-                    if badgeCount > 0 {
-                        Text("\(badgeCount)")
-                            .font(.system(size: 8.5, weight: .bold))
-                            .monospacedDigit()
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 3.5)
-                            .padding(.vertical, 0.5)
-                            .background(Color.blue.opacity(0.9), in: Capsule())
-                    }
-                }
-                .foregroundStyle(isSelected ? .white : .white.opacity(0.60))
-                .frame(minWidth: 25, minHeight: 24)
-                .padding(.horizontal, badgeCount > 0 ? 4.5 : 2.5)
-                .background {
-                    if isSelected {
-                        Capsule()
-                            .fill(Color.white.opacity(0.18))
-                            .overlay(Capsule().stroke(Color.white.opacity(0.16), lineWidth: 0.5))
-                            .matchedGeometryEffect(id: "activeTabPill", in: tabNamespace)
-                    }
-                }
-
-                if let dotColor = hasLiveDot, badgeCount == 0 {
-                    Circle()
-                        .fill(dotColor)
-                        .frame(width: 5, height: 5)
-                        .offset(x: -1, y: 2)
-                }
+        return NotchHeaderTabButton(
+            tab: tab,
+            isSelected: isSelected,
+            badgeCount: badgeCount,
+            liveDotColor: hasLiveDot,
+            namespace: tabNamespace
+        ) {
+            withAnimation(AnimationTokens.tabSwitch) {
+                store.send(.selectTab(tab))
             }
-            .fixedSize(horizontal: true, vertical: false)
-            .contentShape(Capsule())
         }
-        .buttonStyle(NotchInteractiveButtonStyle())
-        .help(tab.title)
     }
 
     @ViewBuilder
@@ -641,5 +603,93 @@ public struct NotchRootView: View {
             }
         }
         return handled
+    }
+}
+
+private struct NotchHeaderTabButton: View {
+    let tab: NotchTab
+    let isSelected: Bool
+    let badgeCount: Int
+    let liveDotColor: Color?
+    let namespace: Namespace.ID
+    let action: () -> Void
+
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        Button(action: action) {
+            ZStack(alignment: .topTrailing) {
+                HStack(spacing: 3) {
+                    Image(systemName: tab.systemImage)
+                        .font(.system(size: 11, weight: .semibold))
+                        .scaleEffect(hover.isHovered && !isSelected ? 1.09 : 1.0)
+                    if badgeCount > 0 {
+                        Text("\(badgeCount)")
+                            .font(.system(size: 8.5, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 3.5)
+                            .padding(.vertical, 0.5)
+                            .background(NotchTheme.Accent.blue, in: Capsule())
+                    }
+                }
+                .foregroundStyle(isSelected ? .white : (hover.isHovered ? .white.opacity(0.88) : .white.opacity(0.56)))
+                .frame(minWidth: 25, minHeight: 24)
+                .padding(.horizontal, badgeCount > 0 ? 4.5 : 2.5)
+                .background {
+                    if isSelected {
+                        Capsule()
+                            .fill(Color.white.opacity(0.18))
+                            .overlay(Capsule().stroke(Color.white.opacity(0.18), lineWidth: 0.55))
+                            .matchedGeometryEffect(id: "activeTabPill", in: namespace)
+                    } else if hover.isHovered {
+                        Capsule()
+                            .fill(Color.white.opacity(0.08))
+                    }
+                }
+
+                if let dotColor = liveDotColor, badgeCount == 0 {
+                    Circle()
+                        .fill(dotColor)
+                        .frame(width: 5, height: 5)
+                        .offset(x: -1, y: 2)
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.90))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
+        .help(tab.title)
+    }
+}
+
+private struct NotchSettingsGearButton: View {
+    let action: () -> Void
+    private let hover = HoverTrackingState()
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 11))
+                .foregroundStyle(hover.isHovered ? .white : .white.opacity(0.64))
+                .rotationEffect(.degrees(hover.isHovered ? 32 : 0))
+                .frame(width: 24, height: 24)
+                .background(
+                    Circle()
+                        .fill(Color.white.opacity(hover.isHovered ? 0.16 : 0.08))
+                        .overlay(Circle().stroke(Color.white.opacity(hover.isHovered ? 0.22 : 0.09), lineWidth: 0.55))
+                )
+        }
+        .buttonStyle(NotchInteractiveButtonStyle(pressedScale: 0.90))
+        .onHover { inside in
+            withAnimation(AnimationTokens.hoverMicro) {
+                hover.isHovered = inside
+            }
+        }
     }
 }
