@@ -16,10 +16,10 @@
   <div class="bg-ambient" aria-hidden="true"></div>
 
   <!-- Sticky Navigation -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="assets/icon.png" alt="NotchFlow icon" class="brand-icon" width="28" height="28" />
+        <img src="assets/icon.png" alt="NotchFlow icon" class="brand-icon" width="26" height="26" />
         <span class="brand-name">NotchFlow</span>
         <span class="version-pill">v1.1.0</span>
       </a>
@@ -36,13 +36,28 @@
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="tr">TR</button>
         </div>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener">
+        <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener" aria-label="GitHub">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
+          <span class="nav-github-label">GitHub</span>
         </a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip" data-i18n="nav_download">Download</a>
+        <a class="btn btn-primary btn-sm nav-dl" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip" data-i18n="nav_download">Download</a>
+        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#live-activity" data-i18n="nav_cli">Live Activity</a>
+        <a href="#install" data-i18n="nav_install">Install</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -63,15 +78,15 @@
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip">
+          <a class="btn btn-primary btn-lg cta-main" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span data-i18n="cta_download">Download v1.1.0 for macOS</span>
           </a>
-          <button type="button" id="try-notch-btn" class="btn btn-secondary btn-lg">
+          <button type="button" id="try-notch-btn" class="btn btn-secondary btn-lg cta-sec">
             <span data-i18n="cta_try">Try Interactive Notch</span>
-            <span aria-hidden="true">↓</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
           </button>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener" data-i18n="cta_source">
+          <a class="btn btn-ghost btn-lg cta-sec" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener" data-i18n="cta_source">
             View Source
           </a>
         </div>
@@ -82,312 +97,399 @@
 
         <!-- Interactive MacBook Desktop Stage -->
         <div class="stage-wrapper" id="simulator">
-          <div class="mac-screen" id="mac-screen">
-            <!-- Simulated macOS Menu Bar -->
-            <div class="mac-menubar" id="mac-menubar">
-              <div class="mb-left" id="mb-left">
-                <span class="mb-apple"></span>
-                <span class="mb-item mb-bold">Chrome</span>
-                <span class="mb-item" data-i18n="mb_file">File</span>
-                <span class="mb-item" data-i18n="mb_edit">Edit</span>
-                <span class="mb-item" data-i18n="mb_view">View</span>
-                <span class="mb-item mb-flank" data-i18n="mb_tab">Tab</span>
-              </div>
-              <div class="mb-right" id="mb-right">
-                <span class="mb-item mb-flank" data-i18n="mb_window">Window</span>
-                <span class="mb-item" data-i18n="mb_help">Help</span>
-                <span class="mb-status">Wi‑Fi</span>
-                <span class="mb-status">98%</span>
-                <span class="mb-status" id="mb-clock">09:41</span>
-              </div>
-            </div>
-
-            <!-- Interactive NotchFlow Island -->
-            <div class="nf-island" id="nf-island" data-phase="ambient" tabindex="0" aria-label="Interactive NotchFlow Demo">
-              <div class="nf-rim" id="nf-rim"></div>
-
-              <!-- Collapsed Ambient Pill -->
-              <div class="nf-ambient" id="nf-ambient">
-                <div class="nf-amb-art" id="nf-amb-art">
-                  <span class="nf-amb-note">♪</span>
+          <div class="mac-bezel">
+            <div class="mac-screen" id="mac-screen">
+              <!-- Simulated macOS Menu Bar -->
+              <div class="mac-menubar" id="mac-menubar">
+                <div class="mb-left" id="mb-left">
+                  <span class="mb-apple" aria-hidden="true">
+                    <svg width="12" height="14" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.93-9.29-10.72-20.06-14.37-32.32-3.65-12.26-5.48-23.95-5.48-35.06 0-13.09 3.29-24.13 9.88-33.12 6.59-8.99 14.99-13.66 25.19-14.01 4.92 0 10.71 1.54 17.37 4.62 6.66 3.08 10.95 4.66 12.87 4.74 1.57 0 6.24-1.82 14.01-5.46 7.77-3.64 14.32-5.17 19.65-4.59 14.53 1.17 25.47 6.91 32.81 17.22-12.97 7.87-19.35 18.88-19.14 33.03.21 11.02 4.15 20.19 11.83 27.51 5.19 4.98 11.22 8.28 18.08 9.91-1.45 4.35-3.04 8.51-4.78 12.48zM119.22 31.01c0 8.59-3.14 16.61-9.41 24.06-7.56 8.85-16.71 13.96-26.64 13.15-.16-1.02-.25-2.1-.25-3.25 0-8.24 3.58-17.07 10.74-25.21 3.41-3.92 7.74-7.17 12.99-9.76 5.25-2.59 10.22-4.01 14.91-4.27.18 1.77.26 3.53.26 5.28z"/></svg>
+                  </span>
+                  <span class="mb-item mb-bold">Chrome</span>
+                  <span class="mb-item mb-mid mb-hide-sm" data-i18n="mb_file">File</span>
+                  <span class="mb-item mb-mid mb-hide-md" data-i18n="mb_edit">Edit</span>
+                  <span class="mb-item mb-mid mb-hide-md" data-i18n="mb_view">View</span>
+                  <span class="mb-item mb-mid mb-flank" id="mb-tab-item" data-i18n="mb_tab">Tab</span>
                 </div>
-                <div class="nf-amb-notch-gap"></div>
-                <div class="nf-amb-wave" id="nf-amb-wave" aria-hidden="true">
-                  <span></span><span></span><span></span>
+                <div class="mb-right" id="mb-right">
+                  <span class="mb-item mb-mid mb-flank" id="mb-win-item" data-i18n="mb_window">Window</span>
+                  <span class="mb-item mb-mid mb-hide-md" data-i18n="mb_help">Help</span>
+                  <span class="mb-status mb-hide-xs" aria-label="Wi-Fi">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  </span>
+                  <span class="mb-status mb-hide-xs">98%</span>
+                  <span class="mb-status" id="mb-clock">09:41</span>
                 </div>
               </div>
 
-              <!-- Expanded Island Content -->
-              <div class="nf-expanded" id="nf-expanded">
-                <div class="nf-header">
-                  <div class="nf-wing nf-wing-left">
-                    <button type="button" class="nf-tab active" data-tab="media" title="Media">♪</button>
-                    <button type="button" class="nf-tab" data-tab="shelf" title="Smart Shelf">
-                      <span>↓</span><span class="nf-badge" id="shelf-badge">2</span>
-                    </button>
-                    <button type="button" class="nf-tab" data-tab="focus" title="Focus">◷</button>
-                  </div>
-                  <div class="nf-notch-cutout" aria-hidden="true"></div>
-                  <div class="nf-wing nf-wing-right">
-                    <button type="button" class="nf-tab" data-tab="tools" title="Tools">⊞</button>
-                    <button type="button" class="nf-tab" data-tab="clipboard" title="Clipboard">⎘</button>
-                    <button type="button" class="nf-tab" data-tab="calendar" title="Calendar">
-                      <span>▦</span><span class="nf-dot"></span>
-                    </button>
-                    <button type="button" class="nf-gear" id="nf-collapse-btn" title="Collapse">✕</button>
-                  </div>
-                </div>
-
-                <!-- Tab 1: Studio Media Player -->
-                <div class="nf-body active" data-panel="media">
-                  <div class="sim-media">
-                    <div class="sim-art" id="sim-art">
-                      <div class="sim-art-glyph" id="sim-art-glyph">♫</div>
-                      <span class="sim-art-badge" id="sim-art-badge">●</span>
+              <!-- Interactive NotchFlow Island -->
+              <div class="nf-island" id="nf-island" data-phase="ambient" tabindex="0" aria-label="Interactive NotchFlow Demo">
+                <div class="nf-rim" id="nf-rim" aria-hidden="true"></div>
+                <div class="nf-shell">
+                  <!-- Collapsed Ambient Pill -->
+                  <div class="nf-ambient" id="nf-ambient" role="button" aria-label="Expand NotchFlow">
+                    <div class="nf-amb-art" id="nf-amb-art">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                     </div>
-                    <div class="sim-media-col">
-                      <div class="sim-media-top">
-                        <div>
-                          <div class="sim-track-title" id="sim-track-title">Midnight City</div>
-                          <div class="sim-track-artist" id="sim-track-artist">M83 · Spotify</div>
-                        </div>
-                        <div class="sim-wave playing" id="sim-wave" aria-hidden="true">
-                          <span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                      </div>
-                      <div class="sim-scrub-wrap">
-                        <div class="sim-scrub-track" id="sim-scrub-track">
-                          <div class="sim-scrub-fill" id="sim-scrub-fill"></div>
-                        </div>
-                        <div class="sim-scrub-times">
-                          <span id="sim-time-cur">1:36</span>
-                          <span id="sim-time-rem">-2:27</span>
-                        </div>
-                      </div>
-                      <div class="sim-transport">
-                        <button type="button" class="sim-ctrl" id="sim-prev" aria-label="Previous">⏮</button>
-                        <button type="button" class="sim-ctrl sim-ctrl-play" id="sim-play" aria-label="Play or Pause">❚❚</button>
-                        <button type="button" class="sim-ctrl" id="sim-next" aria-label="Next">⏭</button>
-                      </div>
+                    <div class="nf-amb-notch-gap">
+                      <span class="nf-cam-dot" aria-hidden="true"></span>
+                    </div>
+                    <div class="nf-amb-wave" id="nf-amb-wave" aria-hidden="true">
+                      <span></span><span></span><span></span>
                     </div>
                   </div>
-                </div>
 
-                <!-- Tab 2: Smart Shelf -->
-                <div class="nf-body" data-panel="shelf">
-                  <div class="sim-split">
-                    <button type="button" class="sim-airdrop-box" id="sim-airdrop-btn">
-                      <div class="sim-airdrop-circle">⌃</div>
-                      <strong class="sim-airdrop-title">AirDrop</strong>
-                      <span class="sim-airdrop-sub" id="sim-airdrop-sub" data-i18n="sim_send_2">Send 2 items</span>
-                    </button>
-                    <div class="sim-vdiv"></div>
-                    <div class="sim-shelf-stage">
-                      <div class="sim-sec-row">
-                        <span class="sim-sec-label" id="sim-shelf-count" data-i18n="sim_2_staged">2 staged</span>
-                        <button type="button" class="sim-pill" id="sim-shelf-reset" data-i18n="sim_clear">Clear</button>
+                  <!-- Expanded Island Content -->
+                  <div class="nf-expanded" id="nf-expanded">
+                    <div class="nf-header">
+                      <div class="nf-wing nf-wing-left">
+                        <button type="button" class="nf-tab active" data-tab="media" title="Media" aria-label="Media">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </button>
+                        <button type="button" class="nf-tab" data-tab="shelf" title="Smart Shelf" aria-label="Smart Shelf">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                          <span class="nf-badge" id="shelf-badge">2</span>
+                        </button>
+                        <button type="button" class="nf-tab" data-tab="focus" title="Focus" aria-label="Focus">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/><path d="M10 2h4"/></svg>
+                        </button>
                       </div>
-                      <div class="sim-shelf-cards" id="sim-shelf-cards">
-                        <div class="sim-file-card">
-                          <div class="sim-file-head">
-                            <span class="sim-file-ico">🖼</span>
-                            <div>
-                              <div class="sim-file-name">portrait.png</div>
-                              <div class="sim-file-meta">1.4 MB</div>
+                      <div class="nf-notch-cutout" aria-hidden="true">
+                        <span class="nf-cam-dot"></span>
+                      </div>
+                      <div class="nf-wing nf-wing-right">
+                        <button type="button" class="nf-tab" data-tab="tools" title="Quick Tools" aria-label="Quick Tools">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                        </button>
+                        <button type="button" class="nf-tab" data-tab="clipboard" title="Smart Clipboard" aria-label="Smart Clipboard">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                        </button>
+                        <button type="button" class="nf-tab" data-tab="calendar" title="Calendar" aria-label="Calendar">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                          <span class="nf-dot"></span>
+                        </button>
+                        <button type="button" class="nf-gear" id="nf-collapse-btn" title="Collapse" aria-label="Collapse">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Tab 1: Studio Media Player -->
+                    <div class="nf-body active" data-panel="media">
+                      <div class="sim-media">
+                        <div class="sim-art" id="sim-art">
+                          <div class="sim-art-vinyl" aria-hidden="true"></div>
+                          <div class="sim-art-gloss" aria-hidden="true"></div>
+                          <svg class="sim-art-glyph" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                          <span class="sim-art-badge" id="sim-art-badge" aria-hidden="true">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10c4.5-1.5 9.5-1.2 14 .8"/><path d="M6.5 14c3.5-1.1 7.5-.9 11 .6"/><path d="M8 17.8c2.6-.7 5.5-.6 8 .5"/></svg>
+                          </span>
+                        </div>
+                        <div class="sim-media-col">
+                          <div class="sim-media-top">
+                            <div class="sim-media-meta">
+                              <div class="sim-track-title" id="sim-track-title">Midnight City</div>
+                              <div class="sim-track-artist" id="sim-track-artist">M83 · Spotify</div>
+                            </div>
+                            <div class="sim-wave playing" id="sim-wave" aria-hidden="true">
+                              <span></span><span></span><span></span><span></span><span></span>
                             </div>
                           </div>
-                          <div class="sim-file-acts">
-                            <button type="button" class="sim-mini-btn sim-mini-indigo" id="sim-nobg-btn" data-i18n="sim_nobg">✦ No BG</button>
-                            <button type="button" class="sim-mini-btn">↑</button>
-                          </div>
-                        </div>
-                        <div class="sim-file-card">
-                          <div class="sim-file-head">
-                            <span class="sim-file-ico">📄</span>
-                            <div>
-                              <div class="sim-file-name">PitchDeck.pdf</div>
-                              <div class="sim-file-meta">3.8 MB</div>
+                          <div class="sim-scrub-wrap">
+                            <div class="sim-scrub-track" id="sim-scrub-track" role="slider" aria-label="Track progress">
+                              <div class="sim-scrub-fill" id="sim-scrub-fill"></div>
+                            </div>
+                            <div class="sim-scrub-times">
+                              <span id="sim-time-cur">1:36</span>
+                              <span id="sim-time-rem">-2:27</span>
                             </div>
                           </div>
-                          <div class="sim-file-acts">
-                            <button type="button" class="sim-mini-btn">↑ AirDrop</button>
+                          <div class="sim-transport">
+                            <button type="button" class="sim-ctrl" id="sim-prev" aria-label="Previous">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+                            <button type="button" class="sim-ctrl sim-ctrl-play" id="sim-play" aria-label="Play or Pause">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                            </button>
+                            <button type="button" class="sim-ctrl" id="sim-next" aria-label="Next">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
 
-                <!-- Tab 3: Focus / Pomodoro -->
-                <div class="nf-body" data-panel="focus">
-                  <div class="sim-split">
-                    <div class="sim-focus-hero">
-                      <div class="sim-mode-pill" id="sim-focus-badge">
-                        <span class="sim-mode-dot"></span>
-                        <span id="sim-focus-label">Pomodoro</span>
-                      </div>
-                      <div class="sim-timer-digits" id="sim-timer-digits">25:00</div>
-                      <div class="sim-timer-bar"><div class="sim-timer-fill" id="sim-timer-fill"></div></div>
-                      <div class="sim-focus-ctrls">
-                        <button type="button" class="sim-ctrl" id="sim-f-reset" title="Reset">↺</button>
-                        <button type="button" class="sim-ctrl sim-ctrl-accent" id="sim-f-toggle" title="Start / Pause">▶</button>
-                        <button type="button" class="sim-pill" id="sim-f-plus" data-i18n="sim_plus5">+5m</button>
-                      </div>
-                    </div>
-                    <div class="sim-vdiv"></div>
-                    <div class="sim-preset-rail" id="sim-preset-rail">
-                      <button type="button" class="sim-preset" data-mins="5" data-name-en="Short Break" data-name-tr="Kısa Mola" data-break="true"><span data-i18n="sim_f_break">Short Break</span><em data-i18n="sim_5m">5m</em></button>
-                      <button type="button" class="sim-preset" data-mins="15" data-name-en="Quick Sprint" data-name-tr="Hızlı Odak"><span data-i18n="sim_f_sprint">Quick Sprint</span><em data-i18n="sim_15m">15m</em></button>
-                      <button type="button" class="sim-preset active" data-mins="25" data-name-en="Pomodoro" data-name-tr="Pomodoro"><span>Pomodoro</span><em data-i18n="sim_25m">25m</em></button>
-                      <button type="button" class="sim-preset" data-mins="45" data-name-en="Deep Focus" data-name-tr="Derin Odak"><span data-i18n="sim_f_deep">Deep Focus</span><em data-i18n="sim_45m">45m</em></button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Tab 4: Quick Tools -->
-                <div class="nf-body" data-panel="tools">
-                  <div class="sim-tools-grid" id="sim-tools-grid">
-                    <button type="button" class="sim-tool-tile" id="sim-tool-awake">
-                      <span class="sim-tool-ico">☕</span>
-                      <div>
-                        <strong data-i18n="sim_keep_awake">Keep Awake</strong>
-                        <small id="sim-awake-sub" data-i18n="sim_choose_dur">Choose duration</small>
-                      </div>
-                    </button>
-                    <button type="button" class="sim-tool-tile active-indigo" id="sim-tool-theme">
-                      <span class="sim-tool-ico">☾</span>
-                      <div>
-                        <strong id="sim-theme-title" data-i18n="sim_dark_mode">Dark Mode</strong>
-                        <small data-i18n="sim_toggle_app">Toggle appearance</small>
-                      </div>
-                    </button>
-                    <button type="button" class="sim-tool-tile" id="sim-tool-shot">
-                      <span class="sim-tool-ico">⌖</span>
-                      <div>
-                        <strong data-i18n="sim_screenshot">Screenshot</strong>
-                        <small data-i18n="sim_select_copy">Select area &amp; copy</small>
-                      </div>
-                    </button>
-                    <button type="button" class="sim-tool-tile" id="sim-tool-lock">
-                      <span class="sim-tool-ico">🔒</span>
-                      <div>
-                        <strong data-i18n="sim_lock">Lock Screen</strong>
-                        <small data-i18n="sim_lock_now">Lock immediately</small>
-                      </div>
-                    </button>
-                  </div>
-
-                  <!-- Inline Keep Awake Duration Picker -->
-                  <div class="sim-awake-picker" id="sim-awake-picker" hidden>
-                    <div class="sim-sec-row">
-                      <span class="sim-sec-label">☕ <span data-i18n="sim_awake_title">Keep Awake Duration</span></span>
-                      <div class="sim-row-gap">
-                        <button type="button" class="sim-pill sim-pill-red" id="sim-awake-stop" hidden data-i18n="sim_stop">Stop</button>
-                        <button type="button" class="sim-pill" id="sim-awake-back" data-i18n="sim_back">Back</button>
-                      </div>
-                    </div>
-                    <div class="sim-dur-grid">
-                      <button type="button" class="sim-dur-btn" data-dur="5m">5m</button>
-                      <button type="button" class="sim-dur-btn" data-dur="10m">10m</button>
-                      <button type="button" class="sim-dur-btn" data-dur="15m">15m</button>
-                      <button type="button" class="sim-dur-btn" data-dur="30m">30m</button>
-                      <button type="button" class="sim-dur-btn" data-dur="1h">1h</button>
-                      <button type="button" class="sim-dur-btn" data-dur="2h">2h</button>
-                      <button type="button" class="sim-dur-btn sim-dur-wide" data-dur="∞">Indefinite</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Tab 5: Smart Clipboard -->
-                <div class="nf-body" data-panel="clipboard">
-                  <div class="sim-clip-wrap">
-                    <div class="sim-sec-row">
-                      <span class="sim-sec-label" data-i18n="sim_clip_title">Smart Clipboard (RAM)</span>
-                      <span class="sim-sec-muted">3/5</span>
-                    </div>
-                    <div class="sim-clip-cards">
-                      <div class="sim-clip-card">
-                        <div class="sim-clip-head">
-                          <span class="sim-swatch"></span>
-                          <div>
-                            <strong>#3B82F6</strong>
-                            <small>rgb(59, 130, 246)</small>
+                    <!-- Tab 2: Smart Shelf -->
+                    <div class="nf-body" data-panel="shelf">
+                      <div class="sim-split sim-shelf-split">
+                        <button type="button" class="sim-airdrop-box" id="sim-airdrop-btn">
+                          <div class="sim-airdrop-circle">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                          </div>
+                          <div class="sim-airdrop-text">
+                            <strong class="sim-airdrop-title">AirDrop</strong>
+                            <span class="sim-airdrop-sub" id="sim-airdrop-sub" data-i18n="sim_send_2">Send 2 items</span>
+                          </div>
+                        </button>
+                        <div class="sim-vdiv"></div>
+                        <div class="sim-shelf-stage">
+                          <div class="sim-sec-row">
+                            <span class="sim-sec-label" id="sim-shelf-count" data-i18n="sim_2_staged">2 staged</span>
+                            <button type="button" class="sim-pill" id="sim-shelf-reset" data-i18n="sim_clear">Clear</button>
+                          </div>
+                          <div class="sim-shelf-cards" id="sim-shelf-cards">
+                            <div class="sim-file-card">
+                              <div class="sim-file-head">
+                                <span class="sim-file-ico sim-ico-indigo">
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                                </span>
+                                <div class="sim-trunc">
+                                  <div class="sim-file-name">portrait.png</div>
+                                  <div class="sim-file-meta">1.4 MB</div>
+                                </div>
+                              </div>
+                              <div class="sim-file-acts">
+                                <button type="button" class="sim-mini-btn sim-mini-indigo" id="sim-nobg-btn">
+                                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                                  <span data-i18n="sim_nobg">No BG</span>
+                                </button>
+                                <button type="button" class="sim-mini-btn sim-mini-share" data-share="portrait.png" aria-label="Share portrait.png">
+                                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="sim-file-card">
+                              <div class="sim-file-head">
+                                <span class="sim-file-ico sim-ico-amber">
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                </span>
+                                <div class="sim-trunc">
+                                  <div class="sim-file-name">PitchDeck.pdf</div>
+                                  <div class="sim-file-meta">3.8 MB</div>
+                                </div>
+                              </div>
+                              <div class="sim-file-acts">
+                                <button type="button" class="sim-mini-btn sim-mini-share" data-share="PitchDeck.pdf">
+                                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                                  <span>AirDrop</span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="sim-shelf-empty" id="sim-shelf-empty" hidden>
+                            <span data-i18n="sim_shelf_empty">Shelf cleared — drop files or restore demo items.</span>
                           </div>
                         </div>
-                        <div class="sim-clip-foot">
-                          <button type="button" class="sim-pill sim-pill-blue" data-copy="rgb(59, 130, 246)">RGB</button>
-                          <button type="button" class="sim-copy-mini" data-copy="#3B82F6">⎘</button>
-                        </div>
-                      </div>
-                      <div class="sim-clip-card">
-                        <div class="sim-clip-head">
-                          <span class="sim-link-ico">🔗</span>
-                          <div>
-                            <strong>github.com</strong>
-                            <small>kubilayture/NotchFlow</small>
-                          </div>
-                        </div>
-                        <div class="sim-clip-foot">
-                          <button type="button" class="sim-pill sim-pill-solid" data-copy="https://github.com/kubilayture/NotchFlow">QR</button>
-                          <button type="button" class="sim-copy-mini" data-copy="https://github.com/kubilayture/NotchFlow">⎘</button>
-                        </div>
-                      </div>
-                      <div class="sim-clip-card">
-                        <div class="sim-clip-head">
-                          <div>
-                            <strong data-i18n="sim_text_lbl">Text</strong>
-                            <small>swift test --disable-sandbox</small>
-                          </div>
-                        </div>
-                        <div class="sim-clip-foot">
-                          <span></span>
-                          <button type="button" class="sim-copy-mini" data-copy="swift test --disable-sandbox">⎘</button>
-                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
 
-                <!-- Tab 6: Calendar & Live Activity -->
-                <div class="nf-body" data-panel="calendar">
-                  <div class="sim-split">
-                    <div class="sim-date-pillar">
-                      <div class="sim-date-eyebrow"><span class="crimson" id="sim-wk">WED</span> | <span id="sim-mo">DEC</span></div>
-                      <div class="sim-date-num" id="sim-day">2</div>
-                      <div class="sim-day-strip" id="sim-day-strip">
-                        <div><span>TU</span><b>1</b></div>
-                        <div class="today"><span>WE</span><b>2</b></div>
-                        <div><span>TH</span><b>3</b></div>
+                    <!-- Tab 3: Focus / Pomodoro -->
+                    <div class="nf-body" data-panel="focus">
+                      <div class="sim-split sim-focus-split">
+                        <div class="sim-focus-hero">
+                          <div class="sim-mode-pill" id="sim-focus-badge">
+                            <span class="sim-mode-dot"></span>
+                            <span id="sim-focus-label">Pomodoro</span>
+                          </div>
+                          <div class="sim-timer-digits" id="sim-timer-digits">25:00</div>
+                          <div class="sim-timer-bar"><div class="sim-timer-fill" id="sim-timer-fill"></div></div>
+                          <div class="sim-focus-ctrls">
+                            <button type="button" class="sim-ctrl" id="sim-f-reset" title="Reset" aria-label="Reset">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                            </button>
+                            <button type="button" class="sim-ctrl sim-ctrl-accent" id="sim-f-toggle" title="Start / Pause" aria-label="Start or Pause">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            </button>
+                            <button type="button" class="sim-pill" id="sim-f-plus" data-i18n="sim_plus5">+5m</button>
+                          </div>
+                        </div>
+                        <div class="sim-vdiv"></div>
+                        <div class="sim-preset-rail" id="sim-preset-rail">
+                          <button type="button" class="sim-preset" data-mins="5" data-name-en="Short Break" data-name-tr="Kısa Mola" data-break="true"><span data-i18n="sim_f_break">Short Break</span><em data-i18n="sim_5m">5m</em></button>
+                          <button type="button" class="sim-preset" data-mins="15" data-name-en="Quick Sprint" data-name-tr="Hızlı Odak"><span data-i18n="sim_f_sprint">Quick Sprint</span><em data-i18n="sim_15m">15m</em></button>
+                          <button type="button" class="sim-preset active" data-mins="25" data-name-en="Pomodoro" data-name-tr="Pomodoro"><span>Pomodoro</span><em data-i18n="sim_25m">25m</em></button>
+                          <button type="button" class="sim-preset" data-mins="45" data-name-en="Deep Focus" data-name-tr="Derin Odak"><span data-i18n="sim_f_deep">Deep Focus</span><em data-i18n="sim_45m">45m</em></button>
+                        </div>
                       </div>
                     </div>
-                    <div class="sim-vdiv"></div>
-                    <div class="sim-cal-col">
-                      <div class="sim-live-bar" id="sim-live-bar">
-                        <span class="cyan">⚒</span>
-                        <strong id="sim-live-title">NotchFlow Build</strong>
-                        <div class="sim-live-track"><div class="sim-live-fill" id="sim-live-fill" style="width:68%"></div></div>
-                        <span class="cyan mono" id="sim-live-pct">68%</span>
+
+                    <!-- Tab 4: Quick Tools -->
+                    <div class="nf-body" data-panel="tools">
+                      <div class="sim-tools-grid" id="sim-tools-grid">
+                        <button type="button" class="sim-tool-tile" id="sim-tool-awake">
+                          <span class="sim-tool-ico sim-ico-amber">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                          </span>
+                          <div class="sim-trunc">
+                            <strong data-i18n="sim_keep_awake">Keep Awake</strong>
+                            <small id="sim-awake-sub" data-i18n="sim_choose_dur">Choose duration</small>
+                          </div>
+                        </button>
+                        <button type="button" class="sim-tool-tile active-indigo" id="sim-tool-theme">
+                          <span class="sim-tool-ico sim-ico-indigo" id="sim-theme-ico">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                          </span>
+                          <div class="sim-trunc">
+                            <strong id="sim-theme-title" data-i18n="sim_dark_mode">Dark Mode</strong>
+                            <small data-i18n="sim_toggle_app">Toggle appearance</small>
+                          </div>
+                        </button>
+                        <button type="button" class="sim-tool-tile" id="sim-tool-shot">
+                          <span class="sim-tool-ico sim-ico-cyan">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/></svg>
+                          </span>
+                          <div class="sim-trunc">
+                            <strong data-i18n="sim_screenshot">Screenshot</strong>
+                            <small data-i18n="sim_select_copy">Select area &amp; copy</small>
+                          </div>
+                        </button>
+                        <button type="button" class="sim-tool-tile" id="sim-tool-lock">
+                          <span class="sim-tool-ico sim-ico-crimson">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                          </span>
+                          <div class="sim-trunc">
+                            <strong data-i18n="sim_lock">Lock Screen</strong>
+                            <small data-i18n="sim_lock_now">Lock immediately</small>
+                          </div>
+                        </button>
                       </div>
-                      <div class="sim-event-row">
-                        <span class="sim-ev-bar"></span>
-                        <div class="sim-ev-info">
-                          <strong data-i18n="sim_meeting">Product &amp; Design Sync</strong>
-                          <small data-i18n="sim_in_14m">14m · Google Meet</small>
+
+                      <!-- Inline Keep Awake Duration Picker -->
+                      <div class="sim-awake-picker" id="sim-awake-picker" hidden>
+                        <div class="sim-sec-row">
+                          <span class="sim-sec-label sim-label-ico">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+                            <span data-i18n="sim_awake_title">Keep Awake Duration</span>
+                          </span>
+                          <div class="sim-row-gap">
+                            <button type="button" class="sim-pill sim-pill-red" id="sim-awake-stop" hidden data-i18n="sim_stop">Stop</button>
+                            <button type="button" class="sim-pill" id="sim-awake-back" data-i18n="sim_back">Back</button>
+                          </div>
                         </div>
-                        <button type="button" class="sim-pill sim-pill-green" id="sim-join-btn" data-i18n="sim_join">Join</button>
+                        <div class="sim-dur-grid">
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_5m" data-i18n="sim_5m">5m</button>
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_10m" data-i18n="sim_10m">10m</button>
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_15m" data-i18n="sim_15m">15m</button>
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_30m" data-i18n="sim_30m">30m</button>
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_1h" data-i18n="sim_1h">1h</button>
+                          <button type="button" class="sim-dur-btn" data-dur-key="sim_2h" data-i18n="sim_2h">2h</button>
+                          <button type="button" class="sim-dur-btn sim-dur-wide" data-dur-key="sim_indef" data-i18n="sim_indef">Indefinite</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 5: Smart Clipboard -->
+                    <div class="nf-body" data-panel="clipboard">
+                      <div class="sim-clip-wrap">
+                        <div class="sim-sec-row">
+                          <span class="sim-sec-label" data-i18n="sim_clip_title">Smart Clipboard (RAM)</span>
+                          <span class="sim-sec-muted">3 / 5</span>
+                        </div>
+                        <div class="sim-clip-cards">
+                          <div class="sim-clip-card">
+                            <div class="sim-clip-head">
+                              <span class="sim-swatch"></span>
+                              <div class="sim-trunc">
+                                <strong>#3B82F6</strong>
+                                <small>rgb(59, 130, 246)</small>
+                              </div>
+                            </div>
+                            <div class="sim-clip-foot">
+                              <button type="button" class="sim-pill sim-pill-blue" data-copy="rgb(59, 130, 246)">RGB</button>
+                              <button type="button" class="sim-copy-mini" data-copy="#3B82F6" aria-label="Copy hex">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="sim-clip-card">
+                            <div class="sim-clip-head">
+                              <span class="sim-clip-ico sim-ico-cyan">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                              </span>
+                              <div class="sim-trunc">
+                                <strong>github.com</strong>
+                                <small>kubilayture/NotchFlow</small>
+                              </div>
+                            </div>
+                            <div class="sim-clip-foot">
+                              <button type="button" class="sim-pill sim-pill-solid" data-copy="https://github.com/kubilayture/NotchFlow">QR</button>
+                              <button type="button" class="sim-copy-mini" data-copy="https://github.com/kubilayture/NotchFlow" aria-label="Copy URL">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="sim-clip-card">
+                            <div class="sim-clip-head">
+                              <span class="sim-clip-ico sim-ico-emerald">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                              </span>
+                              <div class="sim-trunc">
+                                <strong data-i18n="sim_text_lbl">Text</strong>
+                                <small>swift test --disable-sandbox</small>
+                              </div>
+                            </div>
+                            <div class="sim-clip-foot">
+                              <span></span>
+                              <button type="button" class="sim-copy-mini" data-copy="swift test --disable-sandbox" aria-label="Copy snippet">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 6: Calendar & Live Activity -->
+                    <div class="nf-body" data-panel="calendar">
+                      <div class="sim-split sim-cal-split">
+                        <div class="sim-date-pillar">
+                          <div class="sim-date-head">
+                            <div class="sim-date-eyebrow"><span class="crimson" id="sim-wk">WED</span> · <span id="sim-mo">DEC</span></div>
+                            <div class="sim-date-num" id="sim-day">2</div>
+                          </div>
+                          <div class="sim-day-strip" id="sim-day-strip">
+                            <div><span>TU</span><b>1</b></div>
+                            <div class="today"><span>WE</span><b>2</b></div>
+                            <div><span>TH</span><b>3</b></div>
+                          </div>
+                        </div>
+                        <div class="sim-vdiv"></div>
+                        <div class="sim-cal-col">
+                          <div class="sim-live-bar" id="sim-live-bar">
+                            <span class="sim-live-ico" aria-hidden="true">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            </span>
+                            <strong id="sim-live-title">NotchFlow Build</strong>
+                            <div class="sim-live-track"><div class="sim-live-fill" id="sim-live-fill" style="width:68%"></div></div>
+                            <span class="cyan mono" id="sim-live-pct">68%</span>
+                          </div>
+                          <div class="sim-event-row">
+                            <span class="sim-ev-bar"></span>
+                            <div class="sim-ev-info sim-trunc">
+                              <strong data-i18n="sim_meeting">Product &amp; Design Sync</strong>
+                              <small data-i18n="sim_in_14m">14m · Google Meet</small>
+                            </div>
+                            <button type="button" class="sim-pill sim-pill-green" id="sim-join-btn" data-i18n="sim_join">Join</button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Toast feedback inside Mac screen -->
-            <div class="sim-toast" id="sim-toast" aria-live="polite"></div>
+              <!-- Toast feedback inside Mac screen -->
+              <div class="sim-toast" id="sim-toast" aria-live="polite"></div>
 
-            <!-- Subtle Desktop Hint -->
-            <div class="stage-hint">
-              <span data-i18n="stage_hint">Hover the notch to expand · Hover Tab/Window in Chrome's menu bar to test auto-retract</span>
+              <!-- Interactive Stage Controls (works on Desktop hover + Mobile touch) -->
+              <div class="stage-controls">
+                <div class="stage-ctrl-pills">
+                  <button type="button" class="stage-chip" id="stage-toggle-btn" data-i18n="ctrl_expand">Expand Notch</button>
+                  <button type="button" class="stage-chip" id="stage-retract-btn" data-i18n="ctrl_retract">Test Auto-Retract</button>
+                  <button type="button" class="stage-chip" id="stage-live-btn" data-i18n="ctrl_live">Live Activity Demo</button>
+                </div>
+                <div class="stage-hint-text" data-i18n="stage_hint">Hover notch to expand · Hover Tab/Window in Chrome's menu bar to test auto-retract</div>
+              </div>
             </div>
           </div>
         </div>
@@ -436,7 +538,7 @@
               <h3 data-i18n="f1_title">Studio Media Player with C1-Continuous Elasticity</h3>
               <p data-i18n="f1_desc">Large 118×118 squircle artwork, source badge for Spotify &amp; Apple Music, 5-bar living waveform, interactive scrubber, and cursor-reactive liquid corner stretch with 100% stationary inner controls.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-notch bento-media-wide">
               <img src="assets/media-elastic.png" alt="NotchFlow Studio Media Player" loading="lazy" />
             </div>
           </article>
@@ -447,7 +549,7 @@
               <h3 data-i18n="f2_title">Zero-Polling Pomodoro &amp; Focus</h3>
               <p data-i18n="f2_desc">Bold tabular countdown, glowing progress line, and a 4-preset rail (5m, 15m, 25m, 45m) powered by a single completion wake-up.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-notch">
               <img src="assets/focus.png" alt="NotchFlow Focus Pomodoro Timer" loading="lazy" />
             </div>
           </article>
@@ -458,7 +560,7 @@
               <h3 data-i18n="f3_title">Quick Tools &amp; Timed Keep Awake</h3>
               <p data-i18n="f3_desc">Native IOKit Keep Awake (5m to Indefinite), Dark/Light Mode toggle, interactive Screenshot to Clipboard, and instant Lock Screen.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-notch">
               <img src="assets/tools.png" alt="NotchFlow Quick Tools" loading="lazy" />
             </div>
           </article>
@@ -469,7 +571,7 @@
               <h3 data-i18n="f4_title">In-RAM Smart Clipboard Gallery</h3>
               <p data-i18n="f4_desc">Reads pasteboard only on expand. Live #Hex color swatches with RGB copy, 1-tap CoreImage QR codes for URLs, and captured screenshots ready for AirDrop.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-notch">
               <img src="assets/clipboard.png" alt="NotchFlow Smart Clipboard" loading="lazy" />
             </div>
           </article>
@@ -480,7 +582,7 @@
               <h3 data-i18n="f5_title">Editorial Calendar &amp; 1-Tap Join</h3>
               <p data-i18n="f5_desc">Date pillar with 3-day strip, EventKit meeting cards with instant Zoom / Google Meet / Teams Join buttons, pinned Shortcuts, and Live Activities.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-notch">
               <img src="assets/calendar.png" alt="NotchFlow Calendar and Live Activity" loading="lazy" />
             </div>
           </article>
@@ -491,7 +593,7 @@
               <h3 data-i18n="f6_title">Menu Bar Auto-Retract &amp; Upfront Permission Walkthrough</h3>
               <p data-i18n="f6_desc">Moving your cursor into Chrome's or Xcode's menu bar immediately retracts the ambient pill flush into the physical notch (0 pt overlap). Plus, a clean 3-step first-launch walkthrough sets up optional permissions transparently.</p>
             </div>
-            <div class="bento-media">
+            <div class="bento-media bento-media-onboarding">
               <img src="assets/onboarding.png" alt="NotchFlow Onboarding Permissions" loading="lazy" />
             </div>
           </article>
@@ -542,9 +644,10 @@
           <div class="install-card">
             <div class="step-num">01</div>
             <h3 data-i18n="inst_opt1_t">Prebuilt macOS Release</h3>
-            <p data-i18n="inst_opt1_d">Download the latest universal-ready Apple Silicon package, unzip, drag NotchFlow.app to /Applications, and open.</p>
-            <a class="btn btn-primary" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip" data-i18n="cta_download">
-              Download v1.1.0 for macOS
+            <p data-i18n="inst_opt1_d">Download the latest Apple Silicon package, unzip, drag NotchFlow.app to /Applications, and open.</p>
+            <a class="btn btn-primary btn-md" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="cta_download">Download v1.1.0 for macOS</span>
             </a>
           </div>
 
@@ -567,7 +670,7 @@ open dist/NotchFlow.app</code></pre>
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">FAQ</span>
+          <span class="kicker" data-i18n="faq_kicker">FAQ</span>
           <h2 data-i18n="faq_title">Frequently asked questions</h2>
         </div>
 
@@ -600,10 +703,11 @@ open dist/NotchFlow.app</code></pre>
           <h2 data-i18n="bottom_title">Reclaim your MacBook notch.</h2>
           <p data-i18n="bottom_sub">Free, 100% native Swift, zero telemetry, MIT open source.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip" data-i18n="cta_download">
-              Download v1.1.0 for macOS
+            <a class="btn btn-primary btn-lg cta-main" href="https://github.com/kubilayture/NotchFlow/releases/download/v1.1.0/NotchFlow-v1.1.0-macOS.zip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="cta_download">Download v1.1.0 for macOS</span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener" data-i18n="cta_star">
+            <a class="btn btn-secondary btn-lg cta-sec" href="https://github.com/kubilayture/NotchFlow" target="_blank" rel="noopener" data-i18n="cta_star">
               Star on GitHub ★
             </a>
           </div>

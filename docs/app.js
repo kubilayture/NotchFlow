@@ -20,19 +20,32 @@
       mb_tab: "Tab",
       mb_window: "Window",
       mb_help: "Help",
-      stage_hint: "Hover the notch to expand · Hover Tab/Window in Chrome's menu bar to test auto-retract",
+      stage_hint: "Hover notch to expand · Hover Tab/Window in Chrome's menu bar to test auto-retract",
+      ctrl_expand: "Expand Notch",
+      ctrl_collapse: "Collapse Notch",
+      ctrl_retract: "Test Auto-Retract",
+      ctrl_live: "Live Activity Demo",
       sim_send_2: "Send 2 items",
+      sim_send_0: "Drop files",
       sim_2_staged: "2 staged",
+      sim_0_staged: "0 staged",
       sim_clear: "Clear",
-      sim_nobg: "✦ No BG",
+      sim_restore: "Restore",
+      sim_shelf_empty: "Shelf cleared — drop files or restore demo items.",
+      sim_nobg: "No BG",
       sim_plus5: "+5m",
       sim_f_break: "Short Break",
       sim_f_sprint: "Quick Sprint",
       sim_f_deep: "Deep Focus",
       sim_5m: "5m",
+      sim_10m: "10m",
       sim_15m: "15m",
       sim_25m: "25m",
+      sim_30m: "30m",
       sim_45m: "45m",
+      sim_1h: "1h",
+      sim_2h: "2h",
+      sim_indef: "Indefinite",
       sim_keep_awake: "Keep Awake",
       sim_choose_dur: "Choose duration",
       sim_dark_mode: "Dark Mode",
@@ -91,6 +104,7 @@
       inst_opt1_t: "Prebuilt macOS Release",
       inst_opt1_d: "Download the latest Apple Silicon package, unzip, drag NotchFlow.app to /Applications, and open.",
       inst_opt2_t: "Build From Source",
+      faq_kicker: "FAQ",
       faq_title: "Frequently asked questions",
       q1: "Does NotchFlow drain battery or run background timers?",
       a1: "No. When collapsed, NotchFlow runs at 0.0% idle CPU. Media, battery, calendar, and Live Activity updates are strictly event-driven, clipboard reads happen only on expand, and the camera stops its hardware LED the instant you close or switch tabs.",
@@ -126,19 +140,32 @@
       mb_tab: "Sekme",
       mb_window: "Pencere",
       mb_help: "Yardım",
-      stage_hint: "Açmak için çentiğin üzerine gel · Otomatik çekilmeyi görmek için Sekme/Pencere üzerine gel",
+      stage_hint: "Açmak için çentiğin üzerine gel · Otomatik çekilme için Sekme/Pencere üzerine gel",
+      ctrl_expand: "Çentiği Aç",
+      ctrl_collapse: "Çentiği Kapat",
+      ctrl_retract: "Otomatik Çekilmeyi Dene",
+      ctrl_live: "Canlı İşlem Testi",
       sim_send_2: "2 öğeyi gönder",
+      sim_send_0: "Dosya bırak",
       sim_2_staged: "2 dosya hazır",
+      sim_0_staged: "0 dosya",
       sim_clear: "Temizle",
-      sim_nobg: "✦ BG Sil",
+      sim_restore: "Geri Yükle",
+      sim_shelf_empty: "Raf temizlendi — dosya bırakabilir veya demo dosyaları geri yükleyebilirsin.",
+      sim_nobg: "BG Sil",
       sim_plus5: "+5 dk",
       sim_f_break: "Kısa Mola",
       sim_f_sprint: "Hızlı Odak",
       sim_f_deep: "Derin Odak",
       sim_5m: "5 dk",
+      sim_10m: "10 dk",
       sim_15m: "15 dk",
       sim_25m: "25 dk",
+      sim_30m: "30 dk",
       sim_45m: "45 dk",
+      sim_1h: "1 sa",
+      sim_2h: "2 sa",
+      sim_indef: "Sınırsız",
       sim_keep_awake: "Uyanık Tut",
       sim_choose_dur: "Süre seç",
       sim_dark_mode: "Koyu Tema",
@@ -197,6 +224,7 @@
       inst_opt1_t: "Hazır macOS Sürümü",
       inst_opt1_d: "En son Apple Silicon paketini indir, zip'ten çıkar, NotchFlow.app'i /Applications içine taşı ve başlat.",
       inst_opt2_t: "Kaynaktan Derle",
+      faq_kicker: "SSS",
       faq_title: "Sık sorulan sorular",
       q1: "NotchFlow pil tüketir mi veya arka planda timer çalıştırır mı?",
       a1: "Hayır. Kapalıyken %0.0 boşta CPU ile çalışır. Medya, pil, takvim ve Canlı İşlem tamamen olay güdümlüdür; pano yalnızca açılınca okunur ve kamera kapanınca donanım LED'i anında söner.",
@@ -214,7 +242,97 @@
     }
   };
 
+  // Inline SVG icons for dynamic state toggles
+  const SVG_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const SVG_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  const SVG_MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  const SVG_SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+  const SVG_SPOTIFY = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 10c4.5-1.5 9.5-1.2 14 .8"/><path d="M6.5 14c3.5-1.1 7.5-.9 11 .6"/><path d="M8 17.8c2.6-.7 5.5-.6 8 .5"/></svg>';
+  const SVG_APPLE_MUSIC = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="16" r="2.5"/></svg>';
+
   let currentLang = (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en";
+  let darkWall = true;
+  let activeAwakeKey = null;
+  let shelfCleared = false;
+
+  // Dynamic localized Calendar date (yesterday / today / tomorrow)
+  function renderCalendarDate(lang) {
+    const locale = lang === "tr" ? "tr-TR" : "en-US";
+    const now = new Date();
+    const wkFmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    const moFmt = new Intl.DateTimeFormat(locale, { month: "short" });
+    const wk2Fmt = new Intl.DateTimeFormat(locale, { weekday: "short" });
+
+    const wkEl = document.getElementById("sim-wk");
+    const moEl = document.getElementById("sim-mo");
+    const dayEl = document.getElementById("sim-day");
+    const stripEl = document.getElementById("sim-day-strip");
+
+    if (wkEl) wkEl.textContent = wkFmt.format(now).replace(".", "").toLocaleUpperCase(locale);
+    if (moEl) moEl.textContent = moFmt.format(now).replace(".", "").toLocaleUpperCase(locale);
+    if (dayEl) dayEl.textContent = String(now.getDate());
+
+    if (stripEl) {
+      const offsets = [-1, 0, 1];
+      stripEl.innerHTML = offsets.map((off) => {
+        const d = new Date(now);
+        d.setDate(now.getDate() + off);
+        const label = wk2Fmt.format(d).replace(".", "").slice(0, 2).toLocaleUpperCase(locale);
+        return `<div class="${off === 0 ? "today" : ""}"><span>${label}</span><b>${d.getDate()}</b></div>`;
+      }).join("");
+    }
+  }
+
+  // Live macOS clock
+  function updateClock() {
+    const el = document.getElementById("mb-clock");
+    if (!el) return;
+    const now = new Date();
+    el.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  function syncDynamicLabels() {
+    const dict = i18n[currentLang];
+    const activePreset = document.querySelector(".sim-preset.active");
+    const focusLbl = document.getElementById("sim-focus-label");
+    if (activePreset && focusLbl) {
+      focusLbl.textContent = currentLang === "tr" ? activePreset.dataset.nameTr : activePreset.dataset.nameEn;
+    }
+
+    const themeTitle = document.getElementById("sim-theme-title");
+    if (themeTitle) {
+      themeTitle.textContent = darkWall ? dict.sim_dark_mode : dict.sim_light_mode;
+    }
+
+    const awakeSub = document.getElementById("sim-awake-sub");
+    if (awakeSub) {
+      if (activeAwakeKey) {
+        const durLabel = dict[activeAwakeKey] || "";
+        awakeSub.textContent = currentLang === "tr" ? `Aktif · ${durLabel}` : `Active · ${durLabel}`;
+      } else {
+        awakeSub.textContent = dict.sim_choose_dur;
+      }
+    }
+
+    const toggleBtn = document.getElementById("stage-toggle-btn");
+    const island = document.getElementById("nf-island");
+    if (toggleBtn && island) {
+      toggleBtn.textContent = island.dataset.phase === "expanded" ? dict.ctrl_collapse : dict.ctrl_expand;
+    }
+
+    const shelfCount = document.getElementById("sim-shelf-count");
+    const shelfReset = document.getElementById("sim-shelf-reset");
+    const airdropSub = document.getElementById("sim-airdrop-sub");
+    if (shelfCount && shelfReset && airdropSub) {
+      shelfCount.textContent = shelfCleared ? dict.sim_0_staged : dict.sim_2_staged;
+      shelfReset.textContent = shelfCleared ? dict.sim_restore : dict.sim_clear;
+      airdropSub.textContent = shelfCleared ? dict.sim_send_0 : dict.sim_send_2;
+    }
+
+    renderCalendarDate(currentLang);
+  }
 
   function applyLang(lang) {
     currentLang = lang;
@@ -231,17 +349,29 @@
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
-    const activePreset = document.querySelector(".sim-preset.active");
-    const focusLbl = document.getElementById("sim-focus-label");
-    if (activePreset && focusLbl) {
-      focusLbl.textContent = lang === "tr" ? activePreset.dataset.nameTr : activePreset.dataset.nameEn;
-    }
+    syncDynamicLabels();
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLang(btn.dataset.lang));
   });
-  applyLang(currentLang);
+
+  // Mobile Navigation Drawer
+  const menuBtn = document.getElementById("nav-menu-btn");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener("click", () => {
+      const open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!open));
+      mobileDrawer.hidden = open;
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuBtn.setAttribute("aria-expanded", "false");
+        mobileDrawer.hidden = true;
+      });
+    });
+  }
 
   // Toast helper
   const toastEl = document.getElementById("sim-toast");
@@ -250,53 +380,79 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1900);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
   }
 
   // Interactive Notch Simulator
   const island = document.getElementById("nf-island");
   const macScreen = document.getElementById("mac-screen");
   const menubar = document.getElementById("mac-menubar");
+  const toggleBtn = document.getElementById("stage-toggle-btn");
+  const retractBtn = document.getElementById("stage-retract-btn");
+  const liveBtn = document.getElementById("stage-live-btn");
+  const tabMenuItem = document.getElementById("mb-tab-item");
   let closeTimer = null;
+  let retractDemoTimer = null;
   let pinnedOpen = false;
 
   function setPhase(phase) {
     island.dataset.phase = phase;
-    if (phase !== "expanded") {
+    const isExpanded = phase === "expanded";
+    macScreen.classList.toggle("island-expanded", isExpanded);
+    if (!isExpanded) {
       island.style.transform = "translateX(-50%)";
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = isExpanded ? i18n[currentLang].ctrl_collapse : i18n[currentLang].ctrl_expand;
+      toggleBtn.classList.toggle("active", isExpanded);
+    }
+    if (retractBtn) {
+      retractBtn.classList.toggle("active", phase === "retracted");
     }
   }
 
+  // Expand on hover (desktop pointer) or tap on ambient pill (mobile/desktop)
   island.addEventListener("mouseenter", () => {
+    if (window.matchMedia("(hover: hover)").matches) {
+      clearTimeout(closeTimer);
+      clearTimeout(retractDemoTimer);
+      tabMenuItem?.classList.remove("mb-active");
+      setPhase("expanded");
+    }
+  });
+
+  document.getElementById("nf-ambient").addEventListener("click", () => {
     clearTimeout(closeTimer);
+    pinnedOpen = true;
     setPhase("expanded");
   });
 
   island.addEventListener("mouseleave", () => {
     island.classList.remove("glow-left", "glow-right");
     island.style.transform = "translateX(-50%)";
-    if (!pinnedOpen) {
-      closeTimer = setTimeout(() => setPhase("ambient"), 260);
+    if (!pinnedOpen && window.matchMedia("(hover: hover)").matches) {
+      closeTimer = setTimeout(() => setPhase("ambient"), 280);
     }
   });
 
-  // Corner-reactive border glow & subtle liquid cursor tilt on expanded island
+  // Corner-reactive glow + subtle liquid tilt on desktop hover
   island.addEventListener("mousemove", (e) => {
+    if (window.innerWidth <= 640) return;
     const r = island.getBoundingClientRect();
     const ux = (e.clientX - r.left) / r.width;
     const uy = (e.clientY - r.top) / r.height;
     island.classList.toggle("glow-left", ux < 0.48);
     island.classList.toggle("glow-right", ux >= 0.48);
-    if (island.dataset.phase === "expanded" && uy > 0.25) {
-      const dx = (ux - 0.5) * 7;
-      const dy = Math.max(0, (uy - 0.35) * 6);
+    if (island.dataset.phase === "expanded" && uy > 0.28) {
+      const dx = (ux - 0.5) * 6;
+      const dy = Math.max(0, (uy - 0.35) * 5);
       island.style.transform = `translateX(calc(-50% + ${dx.toFixed(1)}px)) translateY(${dy.toFixed(1)}px)`;
     } else {
       island.style.transform = "translateX(-50%)";
     }
   });
 
-  // Auto-retract when hovering Chrome's Tab / Window menu bar items!
+  // Auto-retract when hovering Chrome's menu bar items outside the notch
   menubar.addEventListener("mousemove", (e) => {
     if (island.dataset.phase === "expanded") return;
     const r = island.getBoundingClientRect();
@@ -319,6 +475,34 @@
     setPhase("ambient");
   });
 
+  toggleBtn.addEventListener("click", () => {
+    clearTimeout(retractDemoTimer);
+    tabMenuItem?.classList.remove("mb-active");
+    if (island.dataset.phase === "expanded") {
+      pinnedOpen = false;
+      setPhase("ambient");
+    } else {
+      pinnedOpen = true;
+      setPhase("expanded");
+    }
+  });
+
+  retractBtn.addEventListener("click", () => {
+    clearTimeout(retractDemoTimer);
+    pinnedOpen = false;
+    setPhase("retracted");
+    tabMenuItem?.classList.add("mb-active");
+    showToast(
+      currentLang === "tr"
+        ? "Menü bar aktif: Çentik 0 pt taşmayla fiziksel alana çekildi"
+        : "Menu bar active: Pill retracted flush into hardware notch (0 pt overlap)"
+    );
+    retractDemoTimer = setTimeout(() => {
+      tabMenuItem?.classList.remove("mb-active");
+      if (island.dataset.phase === "retracted") setPhase("ambient");
+    }, 2600);
+  });
+
   document.getElementById("try-notch-btn").addEventListener("click", () => {
     document.getElementById("simulator").scrollIntoView({ behavior: "smooth", block: "center" });
     pinnedOpen = true;
@@ -335,14 +519,17 @@
     });
   }
   document.querySelectorAll(".nf-tab").forEach((tab) => {
-    tab.addEventListener("click", () => selectTab(tab.dataset.tab));
+    tab.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectTab(tab.dataset.tab);
+    });
   });
 
   // Media Player Simulation
   const tracks = [
-    { title: "Midnight City", artist: "M83 · Spotify", dur: 243, pos: 96, bg: "linear-gradient(135deg, #2b7cff, #7f4dff 55%, #16182c)", badge: "#1ed760" },
-    { title: "Holding Out for a Hero", artist: "Bonnie Tyler · Spotify", dur: 262, pos: 54, bg: "linear-gradient(135deg, #f97316, #b91c1c 58%, #1c1018)", badge: "#1ed760" },
-    { title: "Instant Crush", artist: "Daft Punk · Apple Music", dur: 337, pos: 112, bg: "linear-gradient(135deg, #ec4899, #6366f1 55%, #131129)", badge: "#fa2d48" }
+    { title: "Midnight City", artist: "M83 · Spotify", dur: 243, pos: 96, bg: "linear-gradient(135deg, #2b7cff, #7f4dff 55%, #16182c)", badge: "#1ed760", badgeColor: "#041309", icon: SVG_SPOTIFY },
+    { title: "Holding Out for a Hero", artist: "Bonnie Tyler · Spotify", dur: 262, pos: 54, bg: "linear-gradient(135deg, #f97316, #b91c1c 58%, #1c1018)", badge: "#1ed760", badgeColor: "#041309", icon: SVG_SPOTIFY },
+    { title: "Instant Crush", artist: "Daft Punk · Apple Music", dur: 337, pos: 112, bg: "linear-gradient(135deg, #ec4899, #6366f1 55%, #131129)", badge: "#fa2d48", badgeColor: "#ffffff", icon: SVG_APPLE_MUSIC }
   ];
   let trackIdx = 0;
   let playing = true;
@@ -358,10 +545,13 @@
     document.getElementById("sim-art").style.background = t.bg;
     const ambArt = document.getElementById("nf-amb-art");
     if (ambArt) ambArt.style.background = t.bg;
-    document.getElementById("sim-art-badge").style.background = t.badge;
+    const badgeEl = document.getElementById("sim-art-badge");
+    badgeEl.style.background = t.badge;
+    badgeEl.style.color = t.badgeColor;
+    badgeEl.innerHTML = t.icon;
     document.getElementById("sim-art").classList.toggle("paused", !playing);
     document.getElementById("sim-wave").classList.toggle("playing", playing);
-    document.getElementById("sim-play").textContent = playing ? "❚❚" : "▶";
+    document.getElementById("sim-play").innerHTML = playing ? SVG_PAUSE : SVG_PLAY;
     document.getElementById("sim-scrub-fill").style.width = `${(t.pos / t.dur) * 100}%`;
     document.getElementById("sim-time-cur").textContent = fmt(t.pos);
     document.getElementById("sim-time-rem").textContent = `-${fmt(t.dur - t.pos)}`;
@@ -391,7 +581,7 @@
   function renderFocus() {
     document.getElementById("sim-timer-digits").textContent = fmt(focusRem);
     document.getElementById("sim-timer-digits").classList.toggle("running", focusRunning);
-    document.getElementById("sim-f-toggle").textContent = focusRunning ? "❚❚" : "▶";
+    document.getElementById("sim-f-toggle").innerHTML = focusRunning ? SVG_PAUSE : SVG_PLAY;
     const pct = Math.max(4, ((focusTotal - focusRem) / focusTotal) * 100);
     document.getElementById("sim-timer-fill").style.width = `${pct}%`;
   }
@@ -418,18 +608,34 @@
   }, 1000);
 
   // Shelf interactions
+  const shelfCards = document.getElementById("sim-shelf-cards");
+  const shelfEmpty = document.getElementById("sim-shelf-empty");
+  const shelfBadge = document.getElementById("shelf-badge");
+  document.getElementById("sim-shelf-reset").addEventListener("click", () => {
+    shelfCleared = !shelfCleared;
+    shelfCards.hidden = shelfCleared;
+    shelfEmpty.hidden = !shelfCleared;
+    shelfBadge.textContent = shelfCleared ? "0" : "2";
+    shelfBadge.hidden = shelfCleared;
+    syncDynamicLabels();
+  });
   document.getElementById("sim-nobg-btn").addEventListener("click", () => {
-    showToast(currentLang === "tr" ? "✦ Apple Vision: Arka plan yerel olarak silindi" : "✦ Apple Vision: Background removed locally");
+    showToast(currentLang === "tr" ? "Apple Vision: Arka plan yerel olarak silindi" : "Apple Vision: Background removed locally");
   });
   document.getElementById("sim-airdrop-btn").addEventListener("click", () => {
     showToast(currentLang === "tr" ? "AirDrop paylaşım penceresi açıldı" : "AirDrop share sheet opened");
+  });
+  document.querySelectorAll("[data-share]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const name = btn.getAttribute("data-share");
+      showToast(currentLang === "tr" ? `AirDrop ile paylaşılıyor: ${name}` : `Sharing via AirDrop: ${name}`);
+    });
   });
 
   // Tools interactions (Keep Awake Picker + Theme)
   const toolsGrid = document.getElementById("sim-tools-grid");
   const awakePicker = document.getElementById("sim-awake-picker");
   const awakeTile = document.getElementById("sim-tool-awake");
-  const awakeSub = document.getElementById("sim-awake-sub");
   const awakeStop = document.getElementById("sim-awake-stop");
 
   awakeTile.addEventListener("click", () => {
@@ -441,34 +647,42 @@
     toolsGrid.hidden = false;
   });
   awakeStop.addEventListener("click", () => {
+    activeAwakeKey = null;
     awakeTile.classList.remove("active-amber");
     awakeStop.hidden = true;
-    awakeSub.textContent = i18n[currentLang].sim_choose_dur;
     document.querySelectorAll(".sim-dur-btn").forEach((b) => b.classList.remove("selected"));
     awakePicker.hidden = true;
     toolsGrid.hidden = false;
+    syncDynamicLabels();
   });
   document.querySelectorAll(".sim-dur-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".sim-dur-btn").forEach((b) => b.classList.remove("selected"));
       btn.classList.add("selected");
+      activeAwakeKey = btn.dataset.durKey;
       awakeTile.classList.add("active-amber");
       awakeStop.hidden = false;
-      awakeSub.textContent = currentLang === "tr" ? `Aktif · ${btn.dataset.dur}` : `Active · ${btn.dataset.dur}`;
       awakePicker.hidden = true;
       toolsGrid.hidden = false;
-      showToast(currentLang === "tr" ? `☕ Uyanık Tut: ${btn.dataset.dur}` : `☕ Keep Awake: ${btn.dataset.dur}`);
+      syncDynamicLabels();
+      const durLabel = i18n[currentLang][activeAwakeKey] || "";
+      showToast(currentLang === "tr" ? `Uyanık Tut aktif: ${durLabel}` : `Keep Awake active: ${durLabel}`);
     });
   });
 
-  let darkWall = true;
-  document.getElementById("sim-tool-theme").addEventListener("click", () => {
+  const themeIco = document.getElementById("sim-theme-ico");
+  const themeTile = document.getElementById("sim-tool-theme");
+  themeTile.addEventListener("click", () => {
     darkWall = !darkWall;
     macScreen.classList.toggle("light-wall", !darkWall);
-    document.getElementById("sim-theme-title").textContent = darkWall
-      ? i18n[currentLang].sim_dark_mode
-      : i18n[currentLang].sim_light_mode;
+    themeTile.classList.toggle("active-indigo", darkWall);
+    themeTile.classList.toggle("active-amber", !darkWall);
+    themeIco.innerHTML = darkWall ? SVG_MOON : SVG_SUN;
+    themeIco.classList.toggle("sim-ico-indigo", darkWall);
+    themeIco.classList.toggle("sim-ico-amber", !darkWall);
+    syncDynamicLabels();
   });
+
   document.getElementById("sim-tool-shot").addEventListener("click", () => {
     showToast(currentLang === "tr" ? "Ekran görüntüsü panoya kopyalandı" : "Screenshot copied to clipboard");
   });
@@ -498,24 +712,38 @@
     setTimeout(() => { btn.textContent = i18n[currentLang].copy_btn; }, 1600);
   });
 
-  document.getElementById("simulate-cli-btn").addEventListener("click", () => {
-    document.getElementById("simulator").scrollIntoView({ behavior: "smooth", block: "center" });
+  let liveStepTimer = null;
+  function runLiveActivityDemo(scrollToSim) {
+    if (scrollToSim) {
+      document.getElementById("simulator").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    clearInterval(liveStepTimer);
     pinnedOpen = true;
     setPhase("expanded");
     selectTab("calendar");
-    let pct = 25;
+    let pct = 20;
     const fill = document.getElementById("sim-live-fill");
     const pctEl = document.getElementById("sim-live-pct");
     const titleEl = document.getElementById("sim-live-title");
     titleEl.textContent = "Swift Build";
-    const step = setInterval(() => {
-      pct = Math.min(100, pct + 15);
+    fill.style.width = `${pct}%`;
+    pctEl.textContent = `${pct}%`;
+    liveStepTimer = setInterval(() => {
+      pct = Math.min(100, pct + 16);
       fill.style.width = `${pct}%`;
       pctEl.textContent = `${pct}%`;
       if (pct >= 100) {
-        clearInterval(step);
-        showToast(currentLang === "tr" ? "✓ Swift Build Tamamlandı" : "✓ Swift Build Completed");
+        clearInterval(liveStepTimer);
+        showToast(currentLang === "tr" ? "Swift Build Tamamlandı ✓" : "Swift Build Completed ✓");
       }
-    }, 350);
-  });
+    }, 340);
+  }
+
+  document.getElementById("simulate-cli-btn").addEventListener("click", () => runLiveActivityDemo(true));
+  if (liveBtn) {
+    liveBtn.addEventListener("click", () => runLiveActivityDemo(false));
+  }
+
+  // Initialize language & dynamic labels
+  applyLang(currentLang);
 })();
