@@ -2,6 +2,13 @@
 
 All notable changes to **NotchFlow** will be documented in this file.
 
+## [1.1.1] - 2026-12-02
+
+### Changed & Fixed
+- **Smart Shelf AirDrop Polish:** Aligned the AirDrop launchpad card height (`maxHeight: .infinity`, `112 pt` width) flush with the drop-zone card, balanced internal padding, and refined empty-state copy (`Bırak & paylaş` / `Drop to share`) to eliminate text truncation.
+- **Keep Awake 4-Hour Option & 4×2 Symmetrical Grid:** Added `4 hours` (`4 saat`) duration to IOKit Keep Awake and expanded hour labels (`1 saat`, `2 saat`, `4 saat` / `1 hour`, `2 hours`, `4 hours`) across two balanced 4-button rows (`5m / 10m / 15m / 30m` and `1h / 2h / 4h / Indefinite`).
+- **Interactive Product Website:** Launched bilingual (`EN | TR`) GitHub Pages landing site with a responsive MacBook notch simulator synced to `v1.1.1`.
+
 ## [1.1.0] - 2026-12-02
 
 ### Changed & Improved
