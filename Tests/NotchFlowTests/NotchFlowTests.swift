@@ -443,13 +443,15 @@ struct ExtendedModulesTests {
         #expect(finishedSuccess == true)
     }
 
-    @Test("KeepAwakeDuration covers 5/10/15/30 min, 1h, 2h, and indefinite with accurate countdown and expiry")
+    @Test("KeepAwakeDuration covers 5/10/15/30 min, 1/2/4 hours, and indefinite in two balanced 4-item rows")
     @MainActor
     func keepAwakeDurationAndExpiry() {
         L10n.setLanguage(.turkish)
-        #expect(KeepAwakeDuration.allCases.map(\.shortTitle) == ["5 dk", "10 dk", "15 dk", "30 dk", "1 sa", "2 sa", "Sınırsız"])
+        #expect(KeepAwakeDuration.allCases.count == 8)
+        #expect(KeepAwakeDuration.allCases.map(\.shortTitle) == ["5 dk", "10 dk", "15 dk", "30 dk", "1 saat", "2 saat", "4 saat", "Sınırsız"])
         #expect(KeepAwakeDuration.min15.seconds == 900)
         #expect(KeepAwakeDuration.hour2.seconds == 7200)
+        #expect(KeepAwakeDuration.hour4.seconds == 14400)
         #expect(KeepAwakeDuration.indefinite.seconds == nil)
 
         let tools = QuickToolsController()
@@ -486,7 +488,7 @@ struct ExtendedModulesTests {
         #expect(KeepAwakeDuration.indefinite.shortTitle == "Indefinite")
         #expect(ElasticityPreset.balanced.title == "Balanced")
         #expect(RimGlowStyle.pureWhite.title == "Pure White")
-        #expect(KeepAwakeDuration.allCases.map(\.shortTitle) == ["5m", "10m", "15m", "30m", "1h", "2h", "Indefinite"])
+        #expect(KeepAwakeDuration.allCases.map(\.shortTitle) == ["5m", "10m", "15m", "30m", "1 hour", "2 hours", "4 hours", "Indefinite"])
     }
 
     @Test("ClipboardController stores and deduplicates captured screenshot PNGs in RAM")

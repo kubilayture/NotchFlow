@@ -94,7 +94,7 @@ public struct QuickToolsView: View {
 
     private var keepAwakeDurationPicker: some View {
         let topRow: [KeepAwakeDuration] = [.min5, .min10, .min15, .min30]
-        let bottomRow: [KeepAwakeDuration] = [.hour1, .hour2, .indefinite]
+        let bottomRow: [KeepAwakeDuration] = [.hour1, .hour2, .hour4, .indefinite]
 
         return VStack(spacing: NotchTheme.Padding.sectionGap) {
             NotchSectionHeader(
@@ -205,7 +205,10 @@ private struct KeepAwakeDurationChip: View {
         Button(action: action) {
             Text(duration.shortTitle)
                 .font(NotchTheme.Typography.body)
+                .lineLimit(1)
+                .minimumScaleFactor(0.88)
                 .foregroundStyle(isSelected ? Color.black : NotchTheme.Ink.primary.opacity(0.92))
+                .padding(.horizontal, 6)
                 .frame(maxWidth: .infinity)
                 .frame(height: 36)
                 .background(

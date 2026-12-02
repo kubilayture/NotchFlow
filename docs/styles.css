@@ -1039,18 +1039,19 @@ button { font-family: inherit; }
 }
 .sim-dur-btn {
   height: 38px;
+  padding: 0 6px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.16s ease;
 }
 .sim-dur-btn:hover { background: rgba(255, 163, 46, 0.22); border-color: var(--amber); }
 .sim-dur-btn.selected { background: var(--amber); color: #000; border-color: var(--amber); }
-.sim-dur-wide { grid-column: span 2; }
 
 /* Sim: Clipboard */
 .sim-clip-wrap { width: 100%; min-width: 0; display: flex; flex-direction: column; }

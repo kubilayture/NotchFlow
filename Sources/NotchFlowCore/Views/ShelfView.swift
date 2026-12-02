@@ -15,7 +15,7 @@ public struct ShelfView: View {
     public var body: some View {
         HStack(spacing: 12) {
             airDropColumn
-            NotchVerticalDivider(height: 108)
+            NotchVerticalDivider(height: 98)
             fileStageColumn
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -34,7 +34,7 @@ public struct ShelfView: View {
                 NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app"))
             }
         } label: {
-            VStack(spacing: 7) {
+            VStack(spacing: 8) {
                 ZStack {
                     Circle()
                         .fill(NotchTheme.Accent.blue.opacity(hasItems || airDropHover.isHovered ? 0.24 : 0.12))
@@ -52,21 +52,27 @@ public struct ShelfView: View {
                 }
                 .scaleEffect(airDropHover.isHovered ? 1.06 : 1.0)
 
-                VStack(spacing: 1.5) {
+                VStack(spacing: 2) {
                     Text("AirDrop")
                         .font(NotchTheme.Typography.cardTitle)
                         .foregroundStyle(NotchTheme.Ink.primary)
+                        .lineLimit(1)
                     Text(
                         hasItems
                             ? L10n.t("\(shelf.items.count) öğeyi gönder", "Send \(shelf.items.count) items")
-                            : L10n.t("Göndermek için bırak", "Drop to share")
+                            : L10n.t("Bırak & paylaş", "Drop to share")
                     )
                     .font(NotchTheme.Typography.micro)
                     .foregroundStyle(hasItems ? NotchTheme.Accent.blue : NotchTheme.Ink.tertiary)
+                    .multilineTextAlignment(.center)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 }
             }
-            .frame(width: 96, height: 114)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 10)
+            .frame(width: 112)
+            .frame(maxHeight: .infinity)
             .notchCard(
                 cornerRadius: NotchTheme.Radius.card,
                 accent: NotchTheme.Accent.blue,
@@ -94,11 +100,16 @@ public struct ShelfView: View {
                 Text(L10n.t("Dosya veya görsel bırakın", "Drop files or images here"))
                     .font(NotchTheme.Typography.cardTitle)
                     .foregroundStyle(NotchTheme.Ink.primary.opacity(0.92))
+                    .lineLimit(1)
                 Text(L10n.t("Yerel Vision arka plan silme & hızlı taşıma", "On-device Vision BG removal & quick staging"))
                     .font(NotchTheme.Typography.micro)
                     .foregroundStyle(NotchTheme.Ink.tertiary)
+                    .multilineTextAlignment(.center)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.88)
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: NotchTheme.Radius.card, style: .continuous)

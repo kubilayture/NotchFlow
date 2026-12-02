@@ -13,6 +13,7 @@ public enum KeepAwakeDuration: String, CaseIterable, Identifiable, Sendable {
     case min30 = "30m"
     case hour1 = "1h"
     case hour2 = "2h"
+    case hour4 = "4h"
     case indefinite = "inf"
 
     public var id: String { rawValue }
@@ -23,8 +24,9 @@ public enum KeepAwakeDuration: String, CaseIterable, Identifiable, Sendable {
         case .min10: return L10n.s("10 dk", "10m")
         case .min15: return L10n.s("15 dk", "15m")
         case .min30: return L10n.s("30 dk", "30m")
-        case .hour1: return L10n.s("1 sa", "1h")
-        case .hour2: return L10n.s("2 sa", "2h")
+        case .hour1: return L10n.s("1 saat", "1 hour")
+        case .hour2: return L10n.s("2 saat", "2 hours")
+        case .hour4: return L10n.s("4 saat", "4 hours")
         case .indefinite: return L10n.s("Sınırsız", "Indefinite")
         }
     }
@@ -37,6 +39,7 @@ public enum KeepAwakeDuration: String, CaseIterable, Identifiable, Sendable {
         case .min30: return 30 * 60
         case .hour1: return 60 * 60
         case .hour2: return 2 * 60 * 60
+        case .hour4: return 4 * 60 * 60
         case .indefinite: return nil
         }
     }
